@@ -1,0 +1,98 @@
+{
+  "app": {
+    "name": "Spis primera",
+    "loading": "Nalagam spis …",
+    "loadError": "Primera ni bilo mogoče naložiti."
+  },
+  "start": {
+    "caseLabel": "Primer {number}",
+    "difficulty": "Težavnost",
+    "duration": "približno {minutes} min",
+    "free": "Brezplačen primer",
+    "begin": "Začni",
+    "continue": "Nadaljuj",
+    "restart": "Začni znova",
+    "restartConfirm": "Res želiš začeti znova? Beležka, namigi in čas se izbrišejo."
+  },
+  "intro": {
+    "title": "Uvod",
+    "victim": "Žrtev",
+    "openFile": "Odpri spis",
+    "timerNote": "Ko odpreš spis, začne teči čas."
+  },
+  "tabs": {
+    "evidence": "Dokazi",
+    "notebook": "Beležka",
+    "hints": "Namigi",
+    "accuse": "Obtožba"
+  },
+  "evidence": {
+    "title": "Mapa dokazov",
+    "number": "Dokaz {n}",
+    "opened": "pregledano",
+    "close": "Zapri",
+    "prev": "Prejšnji",
+    "next": "Naslednji",
+    "imageMissing": "Slika še ni dodana",
+    "videoMissing": "Video še ni dodan",
+    "page": "Stran 1/1",
+    "findings": "Ugotovitve",
+    "signed": "Podpis",
+    "read": "Prebrano"
+  },
+  "notebook": {
+    "title": "Beležka detektiva",
+    "lead": "Osumljence označi in si zapiši, kar opaziš.",
+    "status": {
+      "none": "Neoznačen",
+      "suspect": "Sumljiv",
+      "cleared": "Izključen"
+    },
+    "suspicious": "Zakaj je sumljiv",
+    "notesLabel": "Opombe",
+    "notesPlaceholder": "Ure, protislovja, kdo kje …",
+    "victim": "Žrtev"
+  },
+  "hints": {
+    "title": "Namigi",
+    "lead": "Namige odpiraš po vrsti. Vsak uporabljen namig se izpiše ob oceni.",
+    "hint": "Namig {n}",
+    "reveal": "Odpri namig {n}",
+    "locked": "Najprej odpri prejšnji namig.",
+    "confirm": "Odpreš namig {n}? To se bo videlo pri oceni."
+  },
+  "accuse": {
+    "title": "Obtožba",
+    "lead": "Odgovori na vsa tri vprašanja. Odgovore oddaš skupaj in jih ni mogoče popraviti.",
+    "submit": "Oddaj obtožbo",
+    "incomplete": "Odgovori na vsa tri vprašanja.",
+    "confirm": "Oddaš obtožbo? Odgovorov ne boš mogel popraviti."
+  },
+  "reveal": {
+    "title": "Razkritje",
+    "yourAnswer": "Tvoj odgovor",
+    "correct": "Pravilno",
+    "wrong": "Napačno",
+    "correctAnswer": "Pravilni odgovor",
+    "score": "{correct}/{total} pravilnih",
+    "time": "Čas",
+    "hintsUsed": "Uporabljeni namigi",
+    "noHints": "brez namigov",
+    "reconstruction": "Kaj se je zgodilo",
+    "share": "Deli rezultat",
+    "shared": "Rezultat je kopiran.",
+    "shareText": "Primer “{title}”: {rating} · {correct}/{total} · {time} · namigi: {hints}/{maxHints}",
+    "next": "Naslednji primer",
+    "comingSoon": "Kmalu",
+    "playAgain": "Igraj znova",
+    "ratings": {
+      "master": "Mojster detektiv",
+      "good": "Dober detektiv",
+      "unsolved": "Primer ostaja nerešen"
+    }
+  },
+  "update": {
+    "ready": "Na voljo je nova različica.",
+    "reload": "Osveži"
+  }
+}

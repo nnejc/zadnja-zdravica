@@ -1,0 +1,34 @@
+{
+  "id": "last-toast",
+  "number": 1,
+  "difficulty": 3,
+  "estimatedMinutes": 10,
+  "free": true,
+  "victim": { "id": "marko", "portrait": "images/portrait-marko.webp" },
+  "suspects": [
+    { "id": "luka", "portrait": "images/portrait-luka.webp" },
+    { "id": "petra", "portrait": "images/portrait-petra.webp" },
+    { "id": "sara", "portrait": "images/portrait-sara.webp" },
+    { "id": "andrej", "portrait": "images/portrait-andrej.webp" }
+  ],
+  "evidence": [
+    { "id": "police-report", "type": "document" },
+    { "id": "bar-receipt", "type": "receipt" },
+    { "id": "cloakroom-cctv", "type": "image", "src": "images/cloakroom-cctv.webp" },
+    { "id": "group-photo", "type": "image", "src": "images/group-photo.webp" },
+    { "id": "phone-messages", "type": "messages" },
+    { "id": "witness-statements", "type": "statements" },
+    { "id": "karaoke-video", "type": "video", "src": "images/karaoke.mp4", "poster": "images/karaoke.webp" }
+  ],
+  "questions": [
+    { "id": "who", "options": ["luka", "petra", "sara", "andrej"], "answer": "andrej" },
+    { "id": "how", "options": ["buffet-food", "epipen-liqueur", "blow-staged", "sara-whisky"], "answer": "epipen-liqueur" },
+    { "id": "why", "options": ["raise", "replaced", "embezzlement", "jealousy"], "answer": "embezzlement" }
+  ],
+  "hints": ["hint-1", "hint-2", "hint-3"],
+  "ratings": [
+    { "min": 3, "id": "master" },
+    { "min": 2, "id": "good" },
+    { "min": 0, "id": "unsolved" }
+  ]
+}

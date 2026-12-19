@@ -1,0 +1,668 @@
+import { detectLang, loadLocale, makeTranslator } from './i18n.js';
+
+const CASE_ID = 'last-toast';
+const CASE_BASE = `cases/${CASE_ID}`;
+const STORAGE_KEY = `case:${CASE_ID}`;
+
+const app = document.getElementById('app');
+let t; // UI translator
+let ct; // case translator
+let caseData;
+let state;
+let timerId = null;
+
+// ---------- helpers ----------
+
+const esc = (value) =>
+  String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const caseUrl = (path) => `${CASE_BASE}/${path}`;
+
+function freshState() {
+  return {
+    phase: 'start',
+    tab: 'evidence',
+    startedAt: null,
+    finishedAt: null,
+    opened: [],
+    marks: {},
+    notes: '',
+    hintsUsed: 0,
+    draft: {},
+    answers: null,
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? { ...freshState(), ...JSON.parse(raw) } : freshState();
+  } catch {
+    return freshState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function update(patch) {
+  Object.assign(state, patch);
+  saveState();
+  render();
+}
+
+function elapsedMs() {
+  if (!state.startedAt) return 0;
+  return (state.finishedAt || Date.now()) - state.startedAt;
+}
+
+function formatTime(ms) {
+  const total = Math.floor(ms / 1000);
+  const m = Math.floor(total / 60);
+  const s = String(total % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function difficultyDots(level, max = 5) {
+  return Array.from({ length: max }, (_, i) => `<span class="dot${i < level ? ' on' : ''}"></span>`).join('');
+}
+
+function suspectName(id) {
+  return ct(`suspects.${id}.name`);
+}
+
+/** Image with a described placeholder shown until the real file exists. */
+function mediaImage(src, alt, { label, timestamp, variant = '' } = {}) {
+  return `
+    <figure class="media ${variant}">
+      <img src="${esc(caseUrl(src))}" alt="${esc(alt)}" data-fallback>
+      <div class="media-placeholder" hidden>
+        ${timestamp ? `<span class="media-stamp">${esc(timestamp)}</span>` : ''}
+        <span class="media-missing">${esc(label || t('evidence.imageMissing'))}</span>
+        <p>${esc(alt)}</p>
+      </div>
+    </figure>`;
+}
+
+function wireFallbacks(root) {
+  root.querySelectorAll('img[data-fallback]').forEach((img) => {
+    const fail = () => {
+      img.hidden = true;
+      img.nextElementSibling.hidden = false;
+    };
+    if (img.complete && img.naturalWidth === 0) fail();
+    else img.addEventListener('error', fail, { once: true });
+  });
+  root.querySelectorAll('video[data-fallback]').forEach((video) => {
+    const fail = () => {
+      video.hidden = true;
+      video.nextElementSibling.hidden = false;
+    };
+    const source = video.querySelector('source');
+    if (source) source.addEventListener('error', fail, { once: true });
+    video.addEventListener('error', fail, { once: true });
+  });
+}
+
+function dialog({ text, ok, cancel = true }) {
+  return new Promise((resolve) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'dialog-backdrop';
+    wrap.innerHTML = `
+      <div class="dialog" role="alertdialog" aria-modal="true">
+        <p>${esc(text)}</p>
+        <div class="dialog-actions">
+          ${cancel ? '<button class="btn ghost" data-v="0">✕</button>' : ''}
+          <button class="btn primary" data-v="1">${esc(ok || 'OK')}</button>
+        </div>
+      </div>`;
+    wrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-v]');
+      if (!btn && e.target !== wrap) return;
+      wrap.remove();
+      resolve(btn ? btn.dataset.v === '1' : false);
+    });
+    document.body.appendChild(wrap);
+    wrap.querySelector('.btn.primary').focus();
+  });
+}
+
+function toast(text) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+
+// ---------- screens ----------
+
+function renderStart() {
+  const inProgress = state.phase !== 'start' || state.startedAt;
+  app.innerHTML = `
+    <section class="screen start">
+      <div class="folder">
+        <div class="folder-tab">${esc(t('start.caseLabel', { number: caseData.number }))}</div>
+        <div class="folder-body">
+          <p class="stamp">${esc(t('start.free'))}</p>
+          <h1>${esc(ct('title'))}</h1>
+          <p class="tagline">${esc(ct('tagline'))}</p>
+          <dl class="meta">
+            <div><dt>${esc(t('start.difficulty'))}</dt><dd class="dots" aria-label="${caseData.difficulty}/5">${difficultyDots(caseData.difficulty)}</dd></div>
+            <div><dt>⏱</dt><dd>${esc(t('start.duration', { minutes: caseData.estimatedMinutes }))}</dd></div>
+          </dl>
+          <button class="btn primary big" data-action="begin">${esc(inProgress ? t('start.continue') : t('start.begin'))}</button>
+          ${inProgress ? `<button class="btn ghost" data-action="restart">${esc(t('start.restart'))}</button>` : ''}
+        </div>
+      </div>
+    </section>`;
+}
+
+function renderIntro() {
+  app.innerHTML = `
+    <section class="screen intro">
+      <h2>${esc(t('intro.title'))}</h2>
+      <div class="paper">
+        ${ct('intro').map((p) => `<p>${esc(p)}</p>`).join('')}
+      </div>
+      <div class="victim-card">
+        ${mediaImage(caseData.victim.portrait, ct('victim.name'), { variant: 'portrait' })}
+        <div>
+          <span class="label">${esc(t('intro.victim'))}</span>
+          <strong>${esc(ct('victim.name'))}, ${esc(ct('victim.age'))}</strong>
+          <span>${esc(ct('victim.role'))}</span>
+        </div>
+      </div>
+      <p class="muted center">${esc(t('intro.timerNote'))}</p>
+      <button class="btn primary big" data-action="open-file">${esc(t('intro.openFile'))}</button>
+    </section>`;
+}
+
+function renderEvidenceList() {
+  return `
+    <h2>${esc(t('evidence.title'))}</h2>
+    <ul class="evidence-grid">
+      ${caseData.evidence
+        .map((ev, i) => {
+          const opened = state.opened.includes(ev.id);
+          return `
+          <li>
+            <button class="evidence-card type-${ev.type}${opened ? ' opened' : ''}" data-action="open-evidence" data-id="${ev.id}">
+              <span class="ev-num">${esc(t('evidence.number', { n: i + 1 }))}</span>
+              <span class="ev-icon" aria-hidden="true">${typeIcon(ev.type)}</span>
+              <strong>${esc(ct(`evidence.${ev.id}.title`))}</strong>
+              <span class="ev-short">${esc(ct(`evidence.${ev.id}.short`))}</span>
+              ${opened ? `<span class="ev-opened">✓ ${esc(t('evidence.opened'))}</span>` : ''}
+            </button>
+          </li>`;
+        })
+        .join('')}
+    </ul>`;
+}
+
+function typeIcon(type) {
+  return { document: '📄', receipt: '🧾', image: '📷', messages: '💬', statements: '🗂', video: '🎞' }[type] || '📁';
+}
+
+function renderNotebook() {
+  const statuses = ['none', 'suspect', 'cleared'];
+  return `
+    <h2>${esc(t('notebook.title'))}</h2>
+    <p class="muted">${esc(t('notebook.lead'))}</p>
+    <ul class="suspects">
+      ${caseData.suspects
+        .map((s) => {
+          const mark = state.marks[s.id] || 'none';
+          return `
+          <li class="suspect mark-${mark}">
+            ${mediaImage(s.portrait, suspectName(s.id), { variant: 'portrait' })}
+            <div class="suspect-body">
+              <strong>${esc(suspectName(s.id))} (${esc(ct(`suspects.${s.id}.age`))})</strong>
+              <span class="role">${esc(ct(`suspects.${s.id}.role`))}</span>
+              <p><span class="label">${esc(t('notebook.suspicious'))}:</span> ${esc(ct(`suspects.${s.id}.why`))}</p>
+              <div class="segmented" role="radiogroup" aria-label="${esc(suspectName(s.id))}">
+                ${statuses
+                  .map(
+                    (st) =>
+                      `<button role="radio" aria-checked="${mark === st}" class="${mark === st ? 'on' : ''} seg-${st}" data-action="mark" data-id="${s.id}" data-status="${st}">${esc(t(`notebook.status.${st}`))}</button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </li>`;
+        })
+        .join('')}
+    </ul>
+    <label class="notes">
+      <span class="label">${esc(t('notebook.notesLabel'))}</span>
+      <textarea id="notes" rows="7" placeholder="${esc(t('notebook.notesPlaceholder'))}">${esc(state.notes)}</textarea>
+    </label>`;
+}
+
+function renderHints() {
+  return `
+    <h2>${esc(t('hints.title'))}</h2>
+    <p class="muted">${esc(t('hints.lead'))}</p>
+    <ol class="hints">
+      ${caseData.hints
+        .map((id, i) => {
+          const n = i + 1;
+          if (i < state.hintsUsed) {
+            return `<li class="hint open"><span class="label">${esc(t('hints.hint', { n }))}</span><p>${esc(ct(`hints.${id}`))}</p></li>`;
+          }
+          const next = i === state.hintsUsed;
+          return `<li class="hint locked">
+            <button class="btn ${next ? 'secondary' : 'ghost'}" data-action="hint" data-n="${n}" ${next ? '' : 'disabled'}>🔒 ${esc(t('hints.reveal', { n }))}</button>
+            ${next ? '' : `<span class="muted small">${esc(t('hints.locked'))}</span>`}
+          </li>`;
+        })
+        .join('')}
+    </ol>`;
+}
+
+function optionLabel(question, option) {
+  return question.id === 'who' ? suspectName(option) : ct(`questions.${question.id}.options.${option}`);
+}
+
+function renderAccuse() {
+  return `
+    <h2>${esc(t('accuse.title'))}</h2>
+    <p class="muted">${esc(t('accuse.lead'))}</p>
+    <form class="accuse" data-form="accuse">
+      ${caseData.questions
+        .map(
+          (q, qi) => `
+        <fieldset>
+          <legend>${qi + 1}. ${esc(ct(`questions.${q.id}.label`))}</legend>
+          ${q.options
+            .map(
+              (opt) => `
+            <label class="choice">
+              <input type="radio" name="${q.id}" value="${opt}" ${state.draft[q.id] === opt ? 'checked' : ''}>
+              <span>${esc(optionLabel(q, opt))}</span>
+            </label>`
+            )
+            .join('')}
+        </fieldset>`
+        )
+        .join('')}
+      <button type="submit" class="btn danger big">${esc(t('accuse.submit'))}</button>
+    </form>`;
+}
+
+function renderPlay() {
+  const tabs = ['evidence', 'notebook', 'hints', 'accuse'];
+  const icons = { evidence: '📁', notebook: '📝', hints: '💡', accuse: '⚖️' };
+  const body = { evidence: renderEvidenceList, notebook: renderNotebook, hints: renderHints, accuse: renderAccuse }[state.tab]();
+  app.innerHTML = `
+    <header class="topbar">
+      <button class="icon-btn" data-action="home" aria-label="${esc(t('app.name'))}">←</button>
+      <span class="case-title">${esc(ct('title'))}</span>
+      <span class="timer" id="timer">⏱ ${formatTime(elapsedMs())}</span>
+    </header>
+    <main class="screen play">${body}</main>
+    <nav class="tabbar">
+      ${tabs
+        .map(
+          (tab) => `<button class="${state.tab === tab ? 'on' : ''}" data-action="tab" data-tab="${tab}">
+            <span aria-hidden="true">${icons[tab]}</span>${esc(t(`tabs.${tab}`))}${tab === 'hints' && state.hintsUsed ? ` <small>${state.hintsUsed}</small>` : ''}
+          </button>`
+        )
+        .join('')}
+    </nav>`;
+  startTimer();
+}
+
+// ---------- evidence viewer ----------
+
+function renderEvidenceBody(ev) {
+  const k = (key) => ct(`evidence.${ev.id}.${key}`);
+  switch (ev.type) {
+    case 'document':
+      return `
+        <article class="doc-paper">
+          <header>
+            <span>${esc(k('agency'))}</span>
+            <span>${esc(k('caseNo'))} · ${esc(k('date'))}</span>
+          </header>
+          <h3>${esc(k('title'))}</h3>
+          <dl>${k('fields').map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join('')}</dl>
+          <h4>${esc(t('evidence.findings'))}</h4>
+          <ol>${k('findings').map((f) => `<li>${esc(f)}</li>`).join('')}</ol>
+          <footer><span>${esc(t('evidence.signed'))}: ${esc(k('signature'))}</span><span>${esc(t('evidence.page'))}</span></footer>
+        </article>`;
+    case 'receipt':
+      return `
+        <article class="receipt">
+          <p class="center strong">${esc(k('venue'))}</p>
+          <p class="center">${esc(k('event'))}<br>${esc(k('date'))}</p>
+          <hr>
+          <table>
+            <thead><tr>${k('columns').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+            <tbody>${k('lines')
+              .map((l) => `<tr><td>${esc(l.time)}</td><td>${esc(l.who)}</td><td>${esc(l.item)}</td><td>${esc(l.service)}</td></tr>`)
+              .join('')}</tbody>
+          </table>
+          <hr>
+          <p class="center small">${esc(k('footer'))}</p>
+        </article>`;
+    case 'image':
+      return `${mediaImage(ev.src, k('alt'), { timestamp: k('timestamp'), variant: ev.id === 'cloakroom-cctv' ? 'cctv' : 'photo' })}
+        <p class="caption">${esc(k('caption'))}</p>`;
+    case 'video':
+      return `
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="${esc(caseUrl(ev.poster || ''))}" data-fallback>
+            <source src="${esc(caseUrl(ev.src))}" type="video/mp4">
+          </video>
+          <div class="video-fallback" hidden>
+            ${mediaImage(ev.poster, k('alt'), { timestamp: k('timestamp'), label: t('evidence.videoMissing'), variant: 'photo' })}
+          </div>
+        </div>
+        <p class="caption">${esc(k('caption'))}</p>`;
+    case 'messages':
+      return `
+        <div class="phone">
+          <div class="phone-notch"></div>
+          ${k('threads')
+            .map(
+              (th) => `
+            <section class="thread">
+              <h4>${esc(th.contact)}</h4>
+              ${th.messages
+                .map(
+                  (m) => `
+                <div class="bubble ${m.from === 'me' ? 'me' : 'them'}">
+                  <p>${esc(m.text)}</p>
+                  <span class="bubble-meta">${esc(m.time)}${m.status ? ` · ${esc(m.status)}` : ''}</span>
+                </div>`
+                )
+                .join('')}
+            </section>`
+            )
+            .join('')}
+        </div>`;
+    case 'statements':
+      return `
+        <article class="doc-paper transcript">
+          <header><span>${esc(k('header'))}</span></header>
+          <h3>${esc(k('title'))}</h3>
+          ${k('entries')
+            .map((e) => `<section><h4>${esc(e.name)} <small>(${esc(e.role)})</small></h4><p>“${esc(e.text)}”</p></section>`)
+            .join('')}
+        </article>`;
+    default:
+      return '';
+  }
+}
+
+function openEvidence(id) {
+  const index = caseData.evidence.findIndex((e) => e.id === id);
+  const ev = caseData.evidence[index];
+  if (!ev) return;
+  if (!state.opened.includes(id)) {
+    state.opened.push(id);
+    saveState();
+  }
+  closeViewer();
+  const viewer = document.createElement('div');
+  viewer.className = 'viewer';
+  viewer.setAttribute('role', 'dialog');
+  viewer.setAttribute('aria-modal', 'true');
+  const prev = caseData.evidence[index - 1];
+  const next = caseData.evidence[index + 1];
+  viewer.innerHTML = `
+    <header class="viewer-bar">
+      <span>${esc(t('evidence.number', { n: index + 1 }))} · ${esc(ct(`evidence.${id}.title`))}</span>
+      <button class="icon-btn" data-viewer="close" aria-label="${esc(t('evidence.close'))}">✕</button>
+    </header>
+    <div class="viewer-body type-${ev.type}">${renderEvidenceBody(ev)}</div>
+    <footer class="viewer-nav">
+      <button class="btn ghost" data-viewer="go" data-id="${prev ? prev.id : ''}" ${prev ? '' : 'disabled'}>← ${esc(t('evidence.prev'))}</button>
+      <button class="btn ghost" data-viewer="go" data-id="${next ? next.id : ''}" ${next ? '' : 'disabled'}>${esc(t('evidence.next'))} →</button>
+    </footer>`;
+  viewer.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-viewer]');
+    if (!btn) return;
+    if (btn.dataset.viewer === 'close') {
+      closeViewer();
+      render();
+    } else if (btn.dataset.id) openEvidence(btn.dataset.id);
+  });
+  document.body.appendChild(viewer);
+  document.body.classList.add('no-scroll');
+  wireFallbacks(viewer);
+  viewer.querySelector('[data-viewer="close"]').focus();
+}
+
+function closeViewer() {
+  document.querySelector('.viewer')?.remove();
+  document.body.classList.remove('no-scroll');
+}
+
+// ---------- reveal ----------
+
+function scoreAnswers() {
+  return caseData.questions.filter((q) => state.answers[q.id] === q.answer).length;
+}
+
+function ratingId(correct) {
+  return caseData.ratings.find((r) => correct >= r.min).id;
+}
+
+function renderReveal() {
+  const correct = scoreAnswers();
+  const total = caseData.questions.length;
+  const rating = ratingId(correct);
+  app.innerHTML = `
+    <section class="screen reveal">
+      <h2>${esc(t('reveal.title'))}</h2>
+      <div class="verdict rating-${rating}">
+        <span class="verdict-stamp">${esc(t(`reveal.ratings.${rating}`))}</span>
+        <dl class="stats">
+          <div><dt>${esc(t('reveal.correct'))}</dt><dd>${esc(t('reveal.score', { correct, total }))}</dd></div>
+          <div><dt>${esc(t('reveal.time'))}</dt><dd>${formatTime(elapsedMs())}</dd></div>
+          <div><dt>${esc(t('reveal.hintsUsed'))}</dt><dd>${state.hintsUsed ? `${state.hintsUsed}/${caseData.hints.length}` : esc(t('reveal.noHints'))}</dd></div>
+        </dl>
+      </div>
+      <ol class="answers">
+        ${caseData.questions
+          .map((q) => {
+            const ok = state.answers[q.id] === q.answer;
+            return `
+            <li class="${ok ? 'ok' : 'bad'}">
+              <strong>${esc(ct(`questions.${q.id}.label`))}</strong>
+              <span>${esc(t('reveal.yourAnswer'))}: ${esc(optionLabel(q, state.answers[q.id]))} <b>${ok ? '✓' : '✕'}</b></span>
+              ${ok ? '' : `<span class="right">${esc(t('reveal.correctAnswer'))}: ${esc(optionLabel(q, q.answer))}</span>`}
+            </li>`;
+          })
+          .join('')}
+      </ol>
+      <div class="paper">
+        <p class="strong">${esc(ct('solution.summary'))}</p>
+        <h3>${esc(t('reveal.reconstruction'))}</h3>
+        <ol class="timeline">
+          ${ct('solution.reconstruction').map((r) => `<li><time>${esc(r.time)}</time><span>${esc(r.text)}</span></li>`).join('')}
+        </ol>
+        <h3>${esc(ct('solution.contradictionsTitle'))}</h3>
+        <ol>${ct('solution.contradictions').map((c) => `<li>${esc(c)}</li>`).join('')}</ol>
+      </div>
+      <button class="btn primary big" data-action="share">${esc(t('reveal.share'))}</button>
+      <div class="next-case">
+        <span class="label">${esc(t('reveal.next'))} · ${esc(t('reveal.comingSoon'))}</span>
+        <strong>${esc(ct('next.title'))}</strong>
+        <p>${esc(ct('next.text'))}</p>
+      </div>
+      <button class="btn ghost" data-action="restart">${esc(t('reveal.playAgain'))}</button>
+    </section>`;
+}
+
+async function shareResult() {
+  const correct = scoreAnswers();
+  const text = t('reveal.shareText', {
+    title: ct('title'),
+    rating: t(`reveal.ratings.${ratingId(correct)}`),
+    correct,
+    total: caseData.questions.length,
+    time: formatTime(elapsedMs()),
+    hints: state.hintsUsed,
+    maxHints: caseData.hints.length,
+  });
+  const url = location.origin + location.pathname;
+  if (navigator.share) {
+    try {
+      await navigator.share({ text, url });
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(`${text} ${url}`);
+    toast(t('reveal.shared'));
+  } catch {
+    await dialog({ text: `${text} ${url}`, cancel: false });
+  }
+}
+
+// ---------- timer ----------
+
+function startTimer() {
+  stopTimer();
+  timerId = setInterval(() => {
+    const el = document.getElementById('timer');
+    if (el) el.textContent = `⏱ ${formatTime(elapsedMs())}`;
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerId) clearInterval(timerId);
+  timerId = null;
+}
+
+// ---------- routing ----------
+
+let showStart = true;
+
+function render() {
+  stopTimer();
+  if (showStart) renderStart();
+  else if (state.phase === 'intro') renderIntro();
+  else if (state.phase === 'play') renderPlay();
+  else if (state.phase === 'done') renderReveal();
+  else renderStart();
+  wireFallbacks(app);
+  window.scrollTo(0, 0);
+}
+
+app.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const { action } = btn.dataset;
+  switch (action) {
+    case 'begin':
+      showStart = false;
+      if (state.phase === 'start') update({ phase: 'intro' });
+      else render();
+      break;
+    case 'restart':
+      if (await dialog({ text: t('start.restartConfirm'), ok: t('start.restart') })) {
+        state = freshState();
+        saveState();
+        showStart = true;
+        render();
+      }
+      break;
+    case 'open-file':
+      update({ phase: 'play', startedAt: state.startedAt || Date.now() });
+      break;
+    case 'home':
+      showStart = true;
+      render();
+      break;
+    case 'tab':
+      update({ tab: btn.dataset.tab });
+      break;
+    case 'open-evidence':
+      openEvidence(btn.dataset.id);
+      break;
+    case 'mark':
+      update({ marks: { ...state.marks, [btn.dataset.id]: btn.dataset.status } });
+      break;
+    case 'hint': {
+      const n = Number(btn.dataset.n);
+      if (n !== state.hintsUsed + 1) break;
+      if (await dialog({ text: t('hints.confirm', { n }), ok: t('hints.reveal', { n }) })) update({ hintsUsed: n });
+      break;
+    }
+    case 'share':
+      shareResult();
+      break;
+  }
+});
+
+app.addEventListener('input', (e) => {
+  if (e.target.id === 'notes') {
+    state.notes = e.target.value;
+    saveState();
+  }
+});
+
+app.addEventListener('change', (e) => {
+  if (e.target.matches('form[data-form="accuse"] input[type="radio"]')) {
+    state.draft = { ...state.draft, [e.target.name]: e.target.value };
+    saveState();
+  }
+});
+
+app.addEventListener('submit', async (e) => {
+  if (!e.target.matches('form[data-form="accuse"]')) return;
+  e.preventDefault();
+  const complete = caseData.questions.every((q) => state.draft[q.id]);
+  if (!complete) {
+    toast(t('accuse.incomplete'));
+    return;
+  }
+  if (await dialog({ text: t('accuse.confirm'), ok: t('accuse.submit') })) {
+    update({ answers: { ...state.draft }, finishedAt: Date.now(), phase: 'done' });
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.querySelector('.viewer')) {
+    closeViewer();
+    render();
+  }
+});
+
+// ---------- boot ----------
+
+async function boot() {
+  const lang = detectLang();
+  document.documentElement.lang = lang;
+  try {
+    const [ui, caseStrings, data] = await Promise.all([
+      loadLocale('locales', lang),
+      loadLocale(`${CASE_BASE}/locales`, lang),
+      fetch(`${CASE_BASE}/case.json`).then((r) => r.json()),
+    ]);
+    t = makeTranslator(ui);
+    ct = makeTranslator(caseStrings);
+    caseData = data;
+    document.title = `${ct('title')} · ${t('app.name')}`;
+    state = loadState();
+    render();
+  } catch (err) {
+    console.error(err);
+    app.innerHTML = `<p class="error">Error: ${esc(err.message)}</p>`;
+  }
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch((err) => console.warn('SW registration failed', err));
+  });
+}
+
+boot();

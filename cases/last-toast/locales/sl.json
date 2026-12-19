@@ -1,0 +1,185 @@
+{
+  "title": "Zadnja zdravica",
+  "tagline": "Umor na novoletni zabavi podjetja",
+  "intro": [
+    "Petek, 19. december. IT podjetje Delta Tech ima novoletno zabavo v hotelski dvorani.",
+    "Ob 22:30 najdejo direktorja Marka Vidmarja (54) mrtvega v malem salonu ob dvorani, kamor se je umaknil telefonirat.",
+    "Marko je bil hudo alergičen na lešnike, zato je injektor z adrenalinom (EpiPen) vedno nosil v notranjem žepu suknjiča.",
+    "Imaš 4 osumljence in 7 dokazov. Ugotovi kdo, kako in zakaj."
+  ],
+  "victim": {
+    "name": "Marko Vidmar",
+    "age": 54,
+    "role": "Direktor, Delta Tech",
+    "note": "Hudo alergičen na lešnike. EpiPen je vedno nosil v notranjem žepu suknjiča."
+  },
+  "suspects": {
+    "luka": {
+      "name": "Luka",
+      "age": 29,
+      "role": "Razvijalec",
+      "why": "Ob 21:40 se je pred vsemi skregal z Markom, ker ni dobil povišice, in zavpil: “Tega ti ne bom pozabil!”"
+    },
+    "petra": {
+      "name": "Petra",
+      "age": 41,
+      "role": "Vodja prodaje",
+      "why": "Marko jo je hotel zamenjati. Ona je našla truplo."
+    },
+    "sara": {
+      "name": "Sara",
+      "age": 33,
+      "role": "Asistentka direktorja",
+      "why": "Marku je odnesla viski, v katerem je bil strup."
+    },
+    "andrej": {
+      "name": "Andrej",
+      "age": 47,
+      "role": "Finančni direktor",
+      "why": "Na videz miren in prijazen. Pravi, da nič ne ve."
+    }
+  },
+  "evidence": {
+    "police-report": {
+      "title": "Policijsko poročilo",
+      "short": "Ugotovitve na kraju dejanja",
+      "agency": "Policijska uprava · Sektor kriminalistične policije",
+      "caseNo": "Zadeva št. 2612-19/KP",
+      "date": "19. 12., 23:40",
+      "fields": [
+        ["Žrtev", "Marko Vidmar, 54 let, direktor Delta Tech"],
+        ["Kraj", "Mali salon ob hotelski dvorani"],
+        ["Najdba", "22:30, truplo je našla Petra (vodja prodaje)"],
+        ["Ocenjen čas smrti", "okoli 22:10"],
+        ["Vzrok smrti", "anafilaktični (alergijski) šok"]
+      ],
+      "findings": [
+        "Kozarec viskija na mizici v salonu: v viskiju so sledovi lešnikovega likerja.",
+        "Žrtev je bila po zdravstveni kartoteki hudo alergična na lešnike.",
+        "Suknjič žrtve (siv, karirast) je visel v garderobi. EpiPen manjka iz notranjega žepa.",
+        "V koritu za rože pred salonom je prazen štamperl. Obrisan je, brez prstnih odtisov.",
+        "Na truplu ni znakov nasilja."
+      ],
+      "signature": "Kriminalist dežurne službe"
+    },
+    "bar-receipt": {
+      "title": "Izpis s šanka",
+      "short": "Naročila med 21:50 in 22:15",
+      "venue": "Hotel · Banketna dvorana · Šank 1",
+      "event": "Delta Tech – novoletna zabava",
+      "date": "19. 12.",
+      "columns": ["Ura", "Naročil", "Artikel", "Postrežba"],
+      "lines": [
+        { "time": "21:52", "who": "Sara", "item": "Viski (za g. Vidmarja)", "service": "prevzela na šanku" },
+        { "time": "21:58", "who": "Petra", "item": "Gin tonic", "service": "prevzela na šanku" },
+        { "time": "22:03", "who": "Andrej", "item": "Lešnikov liker (štamperl)", "service": "natakar, miza vodstva" },
+        { "time": "22:12", "who": "Andrej", "item": "Kava", "service": "natakar, miza vodstva" }
+      ],
+      "footer": "Izpis za obdobje 21:50–22:15 · natisnjeno 23:05"
+    },
+    "cloakroom-cctv": {
+      "title": "Kamera v garderobi",
+      "short": "CAM 03, 21:47",
+      "timestamp": "PET 19-12 21:47:12 · CAM 03",
+      "alt": "Črno-bel posnetek nadzorne kamere v garderobi. Moški v temni obleki z metuljčkom, obrnjen stran od kamere, seže v notranji žep sivega karirastega suknjiča na obešalniku. Obraza se ne vidi.",
+      "caption": "Moški v temni obleki z metuljčkom nekaj vzame iz sivega karirastega suknjiča. Obraz se ne vidi."
+    },
+    "group-photo": {
+      "title": "Skupinska fotka",
+      "short": "Posneto ob 21:35",
+      "timestamp": "19. 12. ob 21:35",
+      "alt": "Fotka s telefonom z bliskavico. Pet sodelavcev s kozarci: Marko v sredini v sivem karirastem suknjiču, Andrej v temni obleki s črnim metuljčkom, Petra v zeleni obleki, Sara v črni obleki in Luka v novoletnem puloverju.",
+      "caption": "Vsi so na fotki. Metuljček nosi samo Andrej, sivi karirasti suknjič pa Marko."
+    },
+    "phone-messages": {
+      "title": "Markov telefon",
+      "short": "Sporočila tistega večera",
+      "owner": "Marko",
+      "threads": [
+        {
+          "contact": "Andrej",
+          "messages": [
+            { "from": "me", "time": "21:20", "text": "Po zabavi morava govoriti. Videl sem nakazila na avstrijski račun. V ponedeljek pride revizor.", "status": "Prebrano 21:21" }
+          ]
+        },
+        {
+          "contact": "Sara",
+          "messages": [
+            { "from": "them", "time": "21:49", "text": "Vam prinesem kaj v salon?" },
+            { "from": "me", "time": "21:50", "text": "Viski, prosim. Hvala, Sara.", "status": "Prebrano 21:50" }
+          ]
+        }
+      ]
+    },
+    "witness-statements": {
+      "title": "Izjave prič",
+      "short": "Zapisnik zaslišanj",
+      "header": "Zapisnik izjav · 19. 12., od 22:50 naprej",
+      "entries": [
+        { "name": "Luka", "role": "razvijalec", "text": "Po prepiru z Markom sem bil od 21:45 do 22:20 zunaj na cigareti. Noter sem prišel šele, ko je bilo že mrzlo." },
+        { "name": "Receptor", "role": "hotelska recepcija", "text": "Fant v novoletnem puloverju je od približno 21:45 do 22:20 stal pred vhodom. Ves čas sem ga videl skozi steklena vrata." },
+        { "name": "Petra", "role": "vodja prodaje", "text": "Od 22:00 do 22:15 sem pela karaoke, to so vsi videli. Ob 22:30 sem šla Marka iskat v salon in ga našla na tleh." },
+        { "name": "Sara", "role": "asistentka direktorja", "text": "Ob 21:55 sem Marku odnesla viski v salon. Bil je živ in je telefoniral. Potem sem se vrnila za mizo vodstva." },
+        { "name": "Andrej", "role": "finančni direktor", "text": "Po skupinski fotki Marka nisem več videl. Ves čas sem sedel za mizo in pil samo kavo. O reviziji ne vem nič." }
+      ]
+    },
+    "karaoke-video": {
+      "title": "Video s karaok",
+      "short": "Posnetek 22:01–22:14",
+      "timestamp": "22:01–22:14",
+      "alt": "Video s telefona: Petra v zeleni obleki poje na odru. V ozadju je okrogla miza vodstva s kozarci.",
+      "caption": "Petra poje karaoke. V ozadju se vidi miza vodstva: Andrejev stol je prazen od 22:04 do 22:09, Sara ves čas sedi za isto mizo."
+    }
+  },
+  "questions": {
+    "who": {
+      "label": "Kdo je ubil Marka?"
+    },
+    "how": {
+      "label": "Kako?",
+      "options": {
+        "buffet-food": "Zastrupil mu je hrano na bifeju",
+        "epipen-liqueur": "Iz suknjiča mu je vzel EpiPen in v viski zlil lešnikov liker",
+        "blow-staged": "Udaril ga je in prizor zrežiral kot nesrečo",
+        "sara-whisky": "Liker je bil v viskiju že, ko ga je Sara prinesla"
+      }
+    },
+    "why": {
+      "label": "Zakaj?",
+      "options": {
+        "raise": "Ker ni dobil povišice",
+        "replaced": "Ker ga je Marko hotel zamenjati",
+        "embezzlement": "Ker je Marko odkril, da krade denar podjetja",
+        "jealousy": "Iz ljubosumja"
+      }
+    }
+  },
+  "hints": {
+    "hint-1": "Primerjaj izjave osumljencev z izpisom s šanka.",
+    "hint-2": "Poglej, kdo na skupinski fotki nosi metuljček.",
+    "hint-3": "Preveri, kdo je prebral Markovo sporočilo ob 21:21."
+  },
+  "solution": {
+    "summary": "Andrej, finančni direktor, je ubil Marka, ker je Marko odkril, da krade denar podjetja.",
+    "reconstruction": [
+      { "time": "21:20", "text": "Marko Andreju piše o nakazilih na avstrijski račun in o reviziji. Andrej sporočilo prebere ob 21:21." },
+      { "time": "21:47", "text": "Andrej v garderobi iz Markovega suknjiča vzame EpiPen." },
+      { "time": "21:55", "text": "Sara Marku odnese čist viski in se vrne za mizo vodstva." },
+      { "time": "22:03", "text": "Natakar Andreju k mizi prinese lešnikov liker v štamperlu." },
+      { "time": "22:04–22:09", "text": "Andrej gre v salon “nazdravit”, liker zlije v Markov viski, štamperl obriše in ga skrije v korito za rože." },
+      { "time": "22:10", "text": "Marko dobi alergijski šok. Brez EpiPena umre." },
+      { "time": "22:12", "text": "Andrej spet sedi za mizo in naroči kavo, da bi imel alibi." }
+    ],
+    "contradictionsTitle": "Andreja izdajo štiri protislovja",
+    "contradictions": [
+      "Pravi, da o reviziji ne ve nič, Markovo sporočilo pa je prebral ob 21:21 (dokaz 5).",
+      "Pravi, da je pil samo kavo, ob 22:03 pa so mu k mizi prinesli lešnikov liker (dokaz 2).",
+      "Pravi, da je ves čas sedel za mizo, njegov stol pa je bil prazen od 22:04 do 22:09 (dokaz 7).",
+      "Moški na kameri v garderobi nosi metuljček, tega pa na zabavi nosi samo Andrej (dokaza 3 in 4)."
+    ]
+  },
+  "next": {
+    "title": "Smrt v zasneženi koči",
+    "text": "Snežni metež ujame goste v koči, zjutraj je eden mrtev. Morilec je med njimi."
+  }
+}
