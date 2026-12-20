@@ -123,14 +123,14 @@
       "short": "CAM 03, 21:47",
       "timestamp": "PET 19-12 21:47:12 · CAM 03",
       "alt": "Črno-bel posnetek nadzorne kamere v garderobi. Moški v temni obleki z metuljčkom, obrnjen stran od kamere, seže v notranji žep sivega karirastega suknjiča na obešalniku. Obraza se ne vidi.",
-      "caption": "Moški v temni obleki z metuljčkom nekaj vzame iz sivega karirastega suknjiča. Obraz se ne vidi."
+      "caption": "CAM 03, garderoba. Obraz se ne vidi."
     },
     "group-photo": {
       "title": "Skupinska fotka",
       "short": "Posneto ob 21:35",
       "timestamp": "19. 12. ob 21:35",
-      "alt": "Fotka s telefonom z bliskavico. Pet sodelavcev s kozarci: Marko v sredini v sivem karirastem suknjiču, Andrej v temni obleki s črnim metuljčkom, Petra v zeleni obleki, Sara v črni obleki in Luka v novoletnem puloverju.",
-      "caption": "Vsi so na fotki. Metuljček nosi samo Andrej, sivi karirasti suknjič pa Marko."
+      "alt": "Fotka s telefonom z bliskavico. Pet sodelavcev s kozarci: moški v sredini v sivem karirastem suknjiču, moški v temni obleki s črnim metuljčkom, ženska v zeleni obleki, ženska v črni obleki in moški v novoletnem puloverju.",
+      "caption": "Skupinska fotka na zabavi, posneta s telefonom. Na njej je pet sodelavcev."
     },
     "phone-messages": {
       "title": "Telefoni",
@@ -423,10 +423,10 @@
     },
     "karaoke-video": {
       "title": "Video s karaok",
-      "short": "Posnetek 22:01–22:14",
-      "timestamp": "22:01–22:14",
-      "alt": "Video s telefona: Petra v zeleni obleki poje na odru. V ozadju je okrogla miza vodstva s kozarci.",
-      "caption": "Petra poje karaoke. V ozadju se vidi miza vodstva: Andrejev stol je prazen od 22:04 do 22:09, Sara ves čas sedi za isto mizo."
+      "short": "Posnetek ob 22:05",
+      "timestamp": "22:05",
+      "alt": "Video s telefona: ženska v zeleni obleki poje na odru. V ozadju je okrogla miza s kozarci.",
+      "caption": "Video s telefona: Petra poje karaoke. V ozadju je miza vodstva."
     },
     "floor-plan": {
       "title": "Tloris hotela",
@@ -738,7 +738,7 @@
     "contradictions": [
       "Pravi, da o reviziji ne ve nič, Markovo sporočilo pa je prebral ob 21:21 in ob 21:24 sam pisal na avstrijsko številko: “V ponedeljek pride revizor” (dokaz 8). Nakazila je odobril sam (dokaz 11).",
       "Pravi, da je pil samo kavo, ob 22:03 pa so mu k mizi prinesli lešnikov liker (dokaza 3 in 4).",
-      "Pravi, da je ves čas sedel za mizo, njegov stol pa je bil prazen od 22:04 do 22:09 (dokaz 7).",
+      "Pravi, da je ves čas sedel za mizo, ob 22:05 pa je bil na videu s karaok stol ob Sari za mizo vodstva prazen (dokaz 7).",
       "Moški na kameri v garderobi nosi metuljček, tega pa na zabavi nosi samo Andrej (dokaza 5 in 6).",
       "Pravi, da Marka po fotki ni več videl, ob 22:05 pa je Marka v salonu obiskal moški, ki je prišel “nazdravit” (dokaz 10). Luka je bil takrat zunaj (dokaza 3 in 12), zato je to lahko bil samo Andrej."
     ],
