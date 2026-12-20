@@ -413,6 +413,18 @@ p { margin: 0 0 0.75em; }
 .floorplan .fp-door { fill: var(--amber); stroke: none; }
 .floorplan ul { padding-left: 1.2rem; margin: 0; }
 
+/* phones */
+.phone-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-bottom: 1rem; }
+.phone-picker button { min-height: 40px; padding: 0.4rem 0.9rem; border-radius: 999px; border: 2px solid var(--line); background: var(--bg-2); color: var(--ink); font: 600 0.9rem var(--sans); cursor: pointer; }
+.phone-picker button.on { border-color: var(--manila); background: #2a231b; color: var(--manila); }
+.phone.skin-silver { border-color: #b9bcc2; box-shadow: 0 0 0 3px #6c7078, 0 10px 40px rgba(0,0,0,0.6); }
+.phone.skin-rose { border-color: #e7a9b3; box-shadow: 0 0 0 3px #9c5a66, 0 10px 40px rgba(0,0,0,0.6); }
+.phone.skin-green { border-color: #6f9b78; box-shadow: 0 0 0 3px #3b5e43, 0 10px 40px rgba(0,0,0,0.6); }
+.phone.skin-blue { border-color: #7d9fd6; box-shadow: 0 0 0 3px #3e5d91, 0 10px 40px rgba(0,0,0,0.6); }
+.phone.skin-rose .bubble.me { background: #c2185b; }
+.phone.skin-green .bubble.me { background: #2e7d32; }
+.phone.skin-silver .bubble.me { background: #5f6b7a; }
+
 /* call log */
 .phone-title { font: 700 0.95rem var(--sans); color: #ddd; text-align: center; margin: 0.2rem 0 0.8rem; }
 .calls { list-style: none; padding: 0; margin: 0; }

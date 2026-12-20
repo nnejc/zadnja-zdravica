@@ -173,7 +173,7 @@
     },
     {
       "id": "phone-messages",
-      "type": "messages"
+      "type": "phones"
     },
     {
       "id": "call-log",

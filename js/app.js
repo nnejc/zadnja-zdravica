@@ -211,6 +211,7 @@ function typeIcon(type) {
       receipt: '🧾',
       image: '📷',
       messages: '💬',
+      phones: '📱',
       statements: '🗂',
       video: '🎞',
       floorplan: '🗺',
@@ -409,6 +410,41 @@ function renderEvidenceBody(ev) {
             .map((e) => `<section><h4>${esc(e.name)} <small>(${esc(e.role)})</small></h4><p>“${esc(e.text)}”</p></section>`)
             .join('')}
         </article>`;
+    case 'phones': {
+      const phones = k('phones');
+      const thread = (th) => `
+        <section class="thread">
+          <h4>${esc(th.contact)}</h4>
+          ${th.messages
+            .map(
+              (m) => `
+            <div class="bubble ${m.from === 'me' ? 'me' : 'them'}">
+              <p>${esc(m.text)}</p>
+              <span class="bubble-meta">${esc(m.time)}${m.status ? ` · ${esc(m.status)}` : ''}</span>
+            </div>`
+            )
+            .join('')}
+        </section>`;
+      return `
+        <div class="phone-picker" role="tablist" aria-label="${esc(k('pick'))}">
+          ${phones
+            .map(
+              (ph, i) =>
+                `<button role="tab" class="skin-${ph.skin}${i ? '' : ' on'}" aria-selected="${!i}" data-viewer="phone" data-index="${i}">${esc(ph.owner)}</button>`
+            )
+            .join('')}
+        </div>
+        ${phones
+          .map(
+            (ph, i) => `
+          <div class="phone skin-${ph.skin}" data-phone="${i}" ${i ? 'hidden' : ''}>
+            <div class="phone-notch"></div>
+            <h4 class="phone-title">📱 ${esc(ph.owner)}</h4>
+            ${ph.threads.map(thread).join('')}
+          </div>`
+          )
+          .join('')}`;
+    }
     case 'floorplan':
       return renderFloorPlan(ev, k);
     case 'calllog': {
@@ -560,6 +596,16 @@ function openEvidence(id) {
   viewer.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-viewer]');
     if (!btn) return;
+    if (btn.dataset.viewer === 'phone') {
+      const i = btn.dataset.index;
+      viewer.querySelectorAll('[data-viewer="phone"]').forEach((b) => {
+        const on = b.dataset.index === i;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on);
+      });
+      viewer.querySelectorAll('[data-phone]').forEach((ph) => (ph.hidden = ph.dataset.phone !== i));
+      return;
+    }
     if (btn.dataset.viewer === 'close') {
       closeViewer();
       render();

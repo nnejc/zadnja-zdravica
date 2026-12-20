@@ -133,65 +133,247 @@
       "caption": "Vsi so na fotki. Metuljček nosi samo Andrej, sivi karirasti suknjič pa Marko."
     },
     "phone-messages": {
-      "title": "Markov telefon",
-      "short": "Sporočila tistega večera",
-      "owner": "Marko",
-      "threads": [
+      "title": "Telefoni",
+      "short": "Sporočila s petih telefonov",
+      "pick": "Čigav telefon",
+      "phones": [
         {
-          "contact": "Andrej",
-          "messages": [
+          "id": "marko",
+          "owner": "Marko",
+          "skin": "black",
+          "threads": [
             {
-              "from": "me",
-              "time": "21:20",
-              "text": "Po zabavi morava govoriti. Videl sem nakazila na avstrijski račun. V ponedeljek pride revizor.",
-              "status": "Prebrano 21:21"
+              "contact": "Andrej",
+              "messages": [
+                {
+                  "from": "me",
+                  "time": "21:20",
+                  "text": "Po zabavi morava govoriti. Videl sem nakazila na avstrijski račun. V ponedeljek pride revizor.",
+                  "status": "Prebrano 21:21"
+                }
+              ]
+            },
+            {
+              "contact": "Petra",
+              "messages": [
+                {
+                  "from": "me",
+                  "time": "21:12",
+                  "text": "V ponedeljek ob 9h pri meni. Gre za vodenje prodaje.",
+                  "status": "Prebrano 21:13"
+                },
+                {
+                  "from": "them",
+                  "time": "21:15",
+                  "text": "Če me misliš zamenjati, mi to povej v obraz. Ne prek SMS-a."
+                }
+              ]
+            },
+            {
+              "contact": "Luka",
+              "messages": [
+                {
+                  "from": "them",
+                  "time": "21:43",
+                  "text": "Res ste mislili resno? Po petih letih?"
+                },
+                {
+                  "from": "them",
+                  "time": "21:44",
+                  "text": "Tega vam ne bom pozabil."
+                }
+              ]
+            },
+            {
+              "contact": "Sara",
+              "messages": [
+                {
+                  "from": "them",
+                  "time": "21:49",
+                  "text": "Vam prinesem kaj v salon?"
+                },
+                {
+                  "from": "me",
+                  "time": "21:50",
+                  "text": "Viski, prosim. Hvala, Sara.",
+                  "status": "Prebrano 21:50"
+                }
+              ]
             }
           ]
         },
         {
-          "contact": "Petra",
-          "messages": [
+          "id": "andrej",
+          "owner": "Andrej",
+          "skin": "silver",
+          "threads": [
             {
-              "from": "me",
-              "time": "21:12",
-              "text": "V ponedeljek ob 9h pri meni. Gre za vodenje prodaje.",
-              "status": "Prebrano 21:13"
+              "contact": "Marko",
+              "messages": [
+                {
+                  "from": "them",
+                  "time": "21:20",
+                  "text": "Po zabavi morava govoriti. Videl sem nakazila na avstrijski račun. V ponedeljek pride revizor."
+                }
+              ]
             },
             {
-              "from": "them",
-              "time": "21:15",
-              "text": "Če me misliš zamenjati, mi to povej v obraz. Ne prek SMS-a."
+              "contact": "M. (+43)",
+              "messages": [
+                {
+                  "from": "me",
+                  "time": "21:24",
+                  "text": "Problem v firmi. V ponedeljek pride revizor. Do ponedeljka prenesi vse z računa.",
+                  "status": "Prebrano 21:25"
+                },
+                {
+                  "from": "them",
+                  "time": "21:26",
+                  "text": "Vse? Kaj pa ti?"
+                },
+                {
+                  "from": "me",
+                  "time": "21:27",
+                  "text": "Za Marka poskrbim jaz. Ti samo prenesi.",
+                  "status": "Prebrano 21:27"
+                }
+              ]
             }
           ]
         },
         {
-          "contact": "Luka",
-          "messages": [
+          "id": "sara",
+          "owner": "Sara",
+          "skin": "rose",
+          "threads": [
             {
-              "from": "them",
-              "time": "21:43",
-              "text": "Res ste mislili resno? Po petih letih?"
+              "contact": "Marko",
+              "messages": [
+                {
+                  "from": "me",
+                  "time": "21:49",
+                  "text": "Vam prinesem kaj v salon?",
+                  "status": "Prebrano 21:50"
+                },
+                {
+                  "from": "them",
+                  "time": "21:50",
+                  "text": "Viski, prosim. Hvala, Sara."
+                }
+              ]
             },
             {
-              "from": "them",
-              "time": "21:44",
-              "text": "Tega vam ne bom pozabil."
+              "contact": "Tina",
+              "messages": [
+                {
+                  "from": "me",
+                  "time": "22:06",
+                  "text": "Petra spet poje 😂 Sedim pri mizi vodstva, Andrej je pa nekam izginil.",
+                  "status": "Prebrano 22:07"
+                },
+                {
+                  "from": "them",
+                  "time": "22:07",
+                  "text": "Haha, pobegnil je pred karaoke 😅"
+                }
+              ]
             }
           ]
         },
         {
-          "contact": "Sara",
-          "messages": [
+          "id": "luka",
+          "owner": "Luka",
+          "skin": "green",
+          "threads": [
             {
-              "from": "them",
-              "time": "21:49",
-              "text": "Vam prinesem kaj v salon?"
+              "contact": "Marko",
+              "messages": [
+                {
+                  "from": "me",
+                  "time": "21:43",
+                  "text": "Res ste mislili resno? Po petih letih?",
+                  "status": "Prebrano 21:44"
+                },
+                {
+                  "from": "me",
+                  "time": "21:44",
+                  "text": "Tega vam ne bom pozabil.",
+                  "status": "Prebrano 21:44"
+                }
+              ]
             },
             {
-              "from": "me",
-              "time": "21:50",
-              "text": "Viski, prosim. Hvala, Sara.",
-              "status": "Prebrano 21:50"
+              "contact": "Jan",
+              "messages": [
+                {
+                  "from": "me",
+                  "time": "21:46",
+                  "text": "Šef me je osramotil pred vsemi. Grem ven, dokler se ne ohladim.",
+                  "status": "Prebrano 21:50"
+                },
+                {
+                  "from": "them",
+                  "time": "22:14",
+                  "text": "Si še zunaj?"
+                },
+                {
+                  "from": "me",
+                  "time": "22:15",
+                  "text": "Ja, še vedno pred vhodom. Receptor me gleda, kot da bom kaj ukradel 😂",
+                  "status": "Prebrano 22:15"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "petra",
+          "owner": "Petra",
+          "skin": "blue",
+          "threads": [
+            {
+              "contact": "Marko",
+              "messages": [
+                {
+                  "from": "them",
+                  "time": "21:12",
+                  "text": "V ponedeljek ob 9h pri meni. Gre za vodenje prodaje."
+                },
+                {
+                  "from": "me",
+                  "time": "21:15",
+                  "text": "Če me misliš zamenjati, mi to povej v obraz. Ne prek SMS-a.",
+                  "status": "Prebrano 21:16"
+                }
+              ]
+            },
+            {
+              "contact": "Simon ❤",
+              "messages": [
+                {
+                  "from": "me",
+                  "time": "21:17",
+                  "text": "Mislim, da me bo zamenjal. Danes bom pela, v ponedeljek pa iskala službo.",
+                  "status": "Prebrano 21:20"
+                },
+                {
+                  "from": "them",
+                  "time": "21:21",
+                  "text": "Ne delaj nič na hitro. Pogovorita se trezno."
+                },
+                {
+                  "from": "me",
+                  "time": "21:59",
+                  "text": "Grem na oder, drži pesti 🎤",
+                  "status": "Prebrano 22:01"
+                },
+                {
+                  "from": "me",
+                  "time": "22:27",
+                  "text": "Odpela. Zdaj grem do Marka, da to razčistiva v obraz.",
+                  "status": "Prebrano 22:28"
+                }
+              ]
             }
           ]
         }
@@ -533,7 +715,7 @@
     ],
     "contradictionsTitle": "Andreja izdaja pet protislovij",
     "contradictions": [
-      "Pravi, da o reviziji ne ve nič, Markovo sporočilo pa je prebral ob 21:21 (dokaz 8). Nakazila je odobril sam (dokaz 11).",
+      "Pravi, da o reviziji ne ve nič, Markovo sporočilo pa je prebral ob 21:21 in ob 21:24 sam pisal na avstrijsko številko: “V ponedeljek pride revizor” (dokaz 8). Nakazila je odobril sam (dokaz 11).",
       "Pravi, da je pil samo kavo, ob 22:03 pa so mu k mizi prinesli lešnikov liker (dokaza 3 in 4).",
       "Pravi, da je ves čas sedel za mizo, njegov stol pa je bil prazen od 22:04 do 22:09 (dokaz 7).",
       "Moški na kameri v garderobi nosi metuljček, tega pa na zabavi nosi samo Andrej (dokaza 5 in 6).",
