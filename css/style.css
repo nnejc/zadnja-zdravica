@@ -630,3 +630,15 @@ p { margin: 0 0 0.75em; }
 .thread { border-bottom: 0; padding-top: 0; }
 .thread-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0 0.7rem; margin-bottom: 0.6rem; background: #0b0b0d; border-bottom: 1px solid #222; font-family: var(--sans); color: #eee; }
 .thread-back { background: none; border: 0; color: #4f8ff7; font: 600 0.95rem var(--sans); cursor: pointer; padding: 0.2rem 0.3rem 0.2rem 0; }
+
+/* Fixed-size handset: the frame never shrinks to fit its content; content scrolls inside. */
+.phone {
+  width: 100%;
+  height: min(720px, calc(100dvh - 250px));
+  min-height: 480px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+.phone .thread-head { top: -1.8rem; padding-top: 1.8rem; }
