@@ -664,19 +664,19 @@
     "how": {
       "label": "Kako?",
       "options": {
-        "buffet-food": "Zastrupil mu je hrano na bifeju",
+        "buffet-food": "Lešnike mu je podtaknil v sladico z bifeja, ki jo je pojedel",
         "epipen-liqueur": "Iz suknjiča mu je vzel EpiPen in v viski zlil lešnikov liker",
-        "blow-staged": "Udaril ga je in prizor zrežiral kot nesrečo",
-        "sara-whisky": "Liker je bil v viskiju že, ko ga je Sara prinesla"
+        "blow-staged": "Udaril ga je v salonu in prizor zrežiral kot alergijski napad",
+        "sara-whisky": "Liker je bil v viskiju že, ko ga je Sara prinesla s šanka"
       }
     },
     "why": {
       "label": "Zakaj?",
       "options": {
-        "raise": "Ker ni dobil povišice",
-        "replaced": "Ker ga je Marko hotel zamenjati",
+        "raise": "Ker mu Marko ni hotel dati obljubljene povišice",
+        "replaced": "Ker je Marko hotel zamenjati vodjo prodaje",
         "embezzlement": "Ker je Marko odkril, da krade denar podjetja",
-        "jealousy": "Iz ljubosumja"
+        "jealousy": "Iz ljubosumja, ker je imel Marko skrivno razmerje"
       }
     }
   },

@@ -45,10 +45,10 @@
     "lead": "Preden tožilstvo odobri nadaljnjo preiskavo, mora vedeti, ali gre za nesrečo. Odgovor oddaj, ko pregledaš prvo mapo.",
     "label": "Kaj se je zgodilo v strojnici?",
     "options": {
-      "accident": "Nesreča: Gregor je zdrsnil na razlitem olju in se udaril v glavo.",
-      "locked-in": "Gregor je šel v strojnico sam in se po nesreči zaklenil notri.",
-      "murder": "Umor: nekdo s kartico SERVIS-2 je ob 22:31 odklenil strojnico, Gregorja udaril in ob 22:44 odšel. Do jutra ni nihče več vstopil.",
-      "morning": "Umor: storilec je prišel zjutraj ob 7:12 s kartico SERVIS-1."
+      "accident": "Nesreča: Gregor je ob 22:44 zdrsnil na olju, ki ga je sam razlil, in se v padcu udaril v zatilje.",
+      "locked-in": "Nesreča: Gregor je ob 22:31 sam odklenil strojnico, padel, vrata pa so se zaklenila in ni mogel ven.",
+      "murder": "Umor: storilec je ob 22:31 odklenil s kartico SERVIS-2, Gregorja udaril od zadaj in ob 22:44 odšel.",
+      "morning": "Umor: storilec je Gregorja napadel zjutraj, ko je ob 7:12 s kartico SERVIS-1 odklenil strojnico."
     },
     "solved": "Smrt se preiskuje kot umor. Storilec je imel kartico SERVIS-2.",
     "unlockedText": "Tožilstvo je primer prekvalificiralo v umor. Odprta je druga mapa: zaseženi telefoni, GPS podatki vozil, dnevniki kartic in kamer, laboratorij.",
@@ -1207,28 +1207,28 @@
     "how": {
       "label": "Kako je storilec prišel do zgornje postaje?",
       "options": {
-        "snowcat": "Z ratrakom R-1",
-        "snowmobile": "Z motornimi sanmi MS-2 po servisni cesti",
-        "skitour": "Peš, s turnimi smučmi",
-        "lift": "S sedežnico, ki jo je ponoči zagnal"
+        "snowcat": "Z ratrakom R-1, ki je ob 22:39 peljal mimo postaje",
+        "snowmobile": "Z motornimi sanmi MS-2 po servisni cesti iz doline",
+        "skitour": "Peš s turnimi smučmi po progi 1, iz doline do vrha",
+        "lift": "S sedežnico, ki jo je ponoči zagnal v spodnji postaji"
       }
     },
     "why": {
       "label": "Zakaj?",
       "options": {
-        "land": "Ker Gregor ni hotel prodati zemlje investitorju",
-        "debt": "Ker Gregor ni hotel vrniti 15.000 €",
-        "inspection": "Ker je Gregor hotel prijaviti ponarejene preglede zavor",
-        "wages": "Ker Gregor ni izplačal plač"
+        "land": "Ker Gregor ni hotel podpisati prodaje zemlje investitorju",
+        "debt": "Ker Gregor ni hotel vrniti 15.000 € posojila za kočo",
+        "inspection": "Ker je Gregor hotel prijaviti neopravljene preglede zavor",
+        "wages": "Ker Gregor že dva meseca ni izplačal plače natakarici"
       }
     },
     "card": {
       "label": "Zakaj kartica SERVIS-2 ne dokazuje, da je kriv Matej?",
       "options": {
-        "returned": "Matej jo je v sredo vrnil, od takrat je bila pri Bojanu",
-        "stolen": "Tjaša mu jo je ukradla iz ratraka",
-        "broken": "Kartica SERVIS-2 ne deluje",
-        "lent": "Matej jo je posodil Ani"
+        "returned": "Matej jo je v sredo vrnil in od takrat je bila v pisarni",
+        "stolen": "Tjaša mu jo je v petek zvečer ukradla iz kabine ratraka",
+        "broken": "Kartica SERVIS-2 je pokvarjena in ne odklene vrat",
+        "lent": "Matej jo je v petek posodil Ani za skladišče koče"
       }
     }
   },
