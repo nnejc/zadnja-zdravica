@@ -1,6 +1,6 @@
 // Service worker: precaches the app shell and case files, serves them offline.
 // Bump CACHE_VERSION whenever any precached file changes.
-const CACHE_VERSION = 'v11';
+const CACHE_VERSION = 'v12';
 const CACHE = `case-files-${CACHE_VERSION}`;
 
 const PRECACHE = [
