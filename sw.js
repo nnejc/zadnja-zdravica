@@ -1,6 +1,6 @@
 // Service worker: precaches the app shell and case files, serves them offline.
 // Bump CACHE_VERSION whenever any precached file changes.
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const CACHE = `case-files-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -18,7 +18,7 @@ const PRECACHE = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -36,15 +36,16 @@ self.addEventListener('fetch', (event) => {
   // Video uses range requests; let the browser handle those directly.
   if (request.headers.has('range')) return;
 
-  // Network first for JSON and HTML so content updates arrive; cache first for the rest.
-  const networkFirst = request.mode === 'navigate' || request.url.endsWith('.json');
+  // Network first for code and content so updates always arrive together;
+  // cache first only for heavy media (images, audio, video, icons).
+  const networkFirst = !/\.(webp|png|jpe?g|svg|mp3|mp4)$/i.test(new URL(request.url).pathname);
   event.respondWith(networkFirst ? fromNetwork(request) : fromCache(request));
 });
 
 async function fromNetwork(request) {
   const cache = await caches.open(CACHE);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: 'no-cache' });
     if (response.ok) cache.put(request, response.clone());
     return response;
   } catch {
