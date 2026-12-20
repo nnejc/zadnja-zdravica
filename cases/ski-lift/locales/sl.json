@@ -1,0 +1,1319 @@
+{
+  "title": "Zadnja vožnja",
+  "tagline": "Smrt v zaklenjeni strojnici žičnice",
+  "intro": [
+    "Sobota, 16. januar, 7:12. Strojnik Rok Kavčič odklene strojnico na zgornji postaji sedežnice Javor in na tleh najde Gregorja Rozmana (52), najemnika koče ob postaji.",
+    "Vrata so bila zaklenjena, v prostoru je bilo −9 °C. Policija je primer najprej vodila kot nesrečo: Gregor naj bi zdrsnil na razlitem olju in se udaril v glavo.",
+    "Ponoči sedežnica ne vozi. Na vrh se pride le z ratrakom, z motornimi sanmi ali peš.",
+    "Spis ima dve fazi. Najprej ugotovi, kaj se je v strojnici v resnici zgodilo. Ko oddaš pravilno vmesno poročilo, se odpre druga mapa dokazov.",
+    "Imaš 4 osumljence in 29 dokazov. Ugotovi kdo, kako in zakaj."
+  ],
+  "victim": {
+    "name": "Gregor Rozman",
+    "age": 52,
+    "role": "Najemnik Koče na Javorju",
+    "note": "Kočo je vodil sam, z natakarico Ano. Koča ima dolgove."
+  },
+  "suspects": {
+    "matej": {
+      "name": "Matej Rozman",
+      "age": 47,
+      "role": "Brat, voznik ratraka",
+      "why": "Gregor ni hotel prodati skupne zemlje investitorju za 1,2 milijona €. Ana ju je slišala, kako se kregata."
+    },
+    "tjasa": {
+      "name": "Tjaša Kralj",
+      "age": 39,
+      "role": "Bivša partnerka",
+      "why": "Gregor ji dolguje 15.000 €. V sporočilih mu je grozila."
+    },
+    "bojan": {
+      "name": "Bojan Petek",
+      "age": 56,
+      "role": "Vodja žičnice",
+      "why": "Gregorja je klical ob 22:00. Policiji pomaga in je sam priskrbel dnevnik vrat strojnice."
+    },
+    "ana": {
+      "name": "Ana Zupan",
+      "age": 24,
+      "role": "Natakarica v koči",
+      "why": "Živi v koči. Gregor ji dolguje dve plači. Ponoči je bila v koči sama z njim."
+    }
+  },
+  "checkpoint": {
+    "title": "Vmesno poročilo",
+    "lead": "Preden tožilstvo odobri nadaljnjo preiskavo, mora vedeti, ali gre za nesrečo. Odgovor oddaj, ko pregledaš prvo mapo.",
+    "label": "Kaj se je zgodilo v strojnici?",
+    "options": {
+      "accident": "Nesreča: Gregor je zdrsnil na razlitem olju in se udaril v glavo.",
+      "locked-in": "Gregor je šel v strojnico sam in se po nesreči zaklenil notri.",
+      "murder": "Umor: nekdo s kartico SERVIS-2 je ob 22:31 odklenil strojnico, Gregorja udaril in ob 22:44 odšel. Do jutra ni nihče več vstopil.",
+      "morning": "Umor: storilec je prišel zjutraj ob 7:12 s kartico SERVIS-1."
+    },
+    "solved": "Smrt se preiskuje kot umor. Storilec je imel kartico SERVIS-2.",
+    "unlockedText": "Tožilstvo je primer prekvalificiralo v umor. Odprta je druga mapa: zaseženi telefoni, GPS podatki vozil, dnevniki kartic in kamer, laboratorij.",
+    "phase2Title": "Druga mapa · preiskava umora"
+  },
+  "evidence": {
+    "police-report": {
+      "title": "Policijsko poročilo",
+      "short": "Ogled kraja, sob 16. 1.",
+      "agency": "Policijska uprava · Sektor kriminalistične policije",
+      "caseNo": "Zadeva št. 2701-16/KP",
+      "date": "16. 1., 9:30",
+      "fields": [
+        [
+          "Žrtev",
+          "Gregor Rozman, 52 let, najemnik Koče na Javorju"
+        ],
+        [
+          "Kraj",
+          "Strojnica zgornje postaje sedežnice Javor (1.640 m)"
+        ],
+        [
+          "Najdba",
+          "16. 1. ob 7:12, našel strojnik Rok Kavčič"
+        ],
+        [
+          "Vreme v noči",
+          "jasno, brez vetra, −14 °C"
+        ],
+        [
+          "Prva ocena",
+          "nesreča (zdrs na olju)"
+        ]
+      ],
+      "findings": [
+        "Vrata strojnice so bila zaklenjena. Rok jih je odklenil s svojo kartico SERVIS-1.",
+        "Gregor je ležal ob motorju z obrazom navzdol, v lokvi olja. Ob njem je bil prevrnjen zaboj z orodjem, ki je po navadi stal na polici.",
+        "Radiator je bil izklopljen, zračno okno odprto. V strojnici je bilo zjutraj −9 °C.",
+        "Pri Gregorju ni bilo kartice za strojnico. V žepu je imel samo ključe koče. Njegov telefon je bil na polnilcu v koči.",
+        "Kanta menjalniškega olja je bila odprta, olje razlito po tleh.",
+        "Pod motorjem je ležal viličasti ključ 36 mm (oznaka 3).",
+        "Na vrhu ni nadzornih kamer."
+      ],
+      "signature": "kriminalist M. Hribar"
+    },
+    "resort-map": {
+      "title": "Načrt smučišča",
+      "short": "Postaji, koča, proge, poti na vrh",
+      "header": "Smučišče Javorni vrh · shema (ni v merilu)",
+      "rooms": {
+        "hut": "Koča na Javorju",
+        "top": "Zgornja postaja\n+ strojnica",
+        "summit": "Vrh 1.640 m",
+        "slopes12": "Progi\n1 in 2",
+        "lift": "Sedežnica\nJavor",
+        "road": "Servisna cesta\n(sani, ratrak)",
+        "slopes34": "Progi\n3 in 4",
+        "garage": "Garaža\nratraka",
+        "valley": "Spodnja postaja\n+ pisarna",
+        "parking": "Parkirišče\nCAM-P1, CAM-P2",
+        "shelter": "Sani MS-1–6",
+        "village": "Cesta v vas"
+      },
+      "notes": [
+        "Ponoči sedežnica ne vozi. Na vrh se pride samo z ratrakom, z motornimi sanmi po servisni cesti ali peš (približno 1 h 40 min).",
+        "Z motornimi sanmi se od spodnje postaje do vrha pripelje v približno 19 minutah, navzdol v 15.",
+        "Od koče do zgornje postaje je 150 metrov.",
+        "Ključi motornih sani in rezervne kartice visijo v pisarni spodnje postaje.",
+        "Kameri CAM-P1 in CAM-P2 snemata parkirišče v dolini. Na vrhu ni kamer."
+      ]
+    },
+    "top-station-photo": {
+      "title": "Zgornja postaja in koča",
+      "short": "Fotografija s turistične spletne strani",
+      "timestamp": "",
+      "alt": "Zgornja postaja sedežnice z enim osvetljenim oknom ob strani, desno od nje koča na Javorju s kamnitim pritličjem in lesenim nadstropjem. Med njima urejena cesta v snegu.",
+      "caption": "Zgornja postaja (levo) in Koča na Javorju (desno). Okno ob strani postaje je okno strojnice."
+    },
+    "engine-room-photo": {
+      "title": "Strojnica zjutraj",
+      "short": "Fotografija z ogleda, 9:10",
+      "timestamp": "16. 1. ob 9:10",
+      "alt": "Notranjost strojnice: velik jekleni pogonski kolut, rumen motor in reduktor, elektro omarica. Na tleh prevrnjen zaboj z orodjem (oznaka 2), lokva olja (oznaka 1), oznaka 3 pod motorjem. Polica na steni je prazna, okno visoko na steni je odprto.",
+      "caption": "Strojnica po odstranitvi trupla. 1: razlito olje, 2: zaboj z orodjem, 3: viličasti ključ."
+    },
+    "call-112": {
+      "title": "Klic na 112",
+      "short": "Rok Kavčič, 7:14",
+      "meta": "Center za obveščanje · posnetek klica",
+      "from": "Klicatelj: Rok Kavčič",
+      "time": "sob 16. 1. ob 7:14",
+      "duration": "0:31",
+      "transcriptTitle": "Prepis posnetka",
+      "lines": [
+        {
+          "t": "0:00",
+          "who": "Operaterka",
+          "text": "Klic v sili, kaj se je zgodilo?"
+        },
+        {
+          "t": "0:03",
+          "who": "Rok",
+          "text": "Na zgornji postaji sedežnice Javor … v strojnici leži Gregor iz koče. Ne diha. Čisto mrzel je."
+        },
+        {
+          "t": "0:10",
+          "who": "Operaterka",
+          "text": "Je bil prostor zaklenjen?"
+        },
+        {
+          "t": "0:11",
+          "who": "Rok",
+          "text": "Ja, odklenil sem s svojo kartico. Notri je ledeno, okno je odprto, radiator ugasnjen. Sinoči sem vse zaprl, prisežem."
+        },
+        {
+          "t": "0:24",
+          "who": "Operaterka",
+          "text": "Ostanite tam, ekipa je na poti."
+        },
+        {
+          "t": "0:26",
+          "who": "Rok",
+          "text": "Pa zaboj z orodjem je na tleh. Sinoči je bil na polici."
+        },
+        {
+          "t": "0:31",
+          "who": "",
+          "text": "[konec posnetka]"
+        }
+      ]
+    },
+    "statements": {
+      "title": "Izjave",
+      "short": "Prve izjave, sob 16. 1.",
+      "header": "Policijska uprava · zapisnik o izjavah",
+      "entries": [
+        {
+          "name": "Ana Zupan",
+          "role": "natakarica",
+          "text": "Matej je prišel z ratrakom ob pol sedmih na večerjo. Z Gregorjem sta se spet kregala zaradi zemlje. Okoli 20:45 sem iz kuhinje slišala Mateja: »… ne boš preživel, Gregor!« Ob 21:10 je odpeljal. Ob 21:30 sem šla v svojo sobo. Okoli desetih je Gregorju zazvonil telefon. Malo kasneje sem imela video klic s fantom in med klicem, okoli 22:20, slišala, da so se zaprla vhodna vrata. Mislila sem, da gre Gregor na zrak. Zjutraj ga ni bilo v kuhinji, telefon je bil na polnilcu. Tjaša je bila tu prejšnji teden: s svojim rdečim cliom je prišla do spodnje postaje in po telefonu vpila nanj."
+        },
+        {
+          "name": "Matej Rozman",
+          "role": "brat, voznik ratraka",
+          "text": "Kregala sva se, res je. Investitor ponuja 1,2 milijona, koča pa gre v stečaj. Ob 21:10 sem šel urejat progi 3 in 4, potem 1 in 2. Okoli 22:40 sem peljal mimo postaje, nič posebnega nisem videl. Ob polnoči sem bil v garaži."
+        },
+        {
+          "name": "Tjaša Kralj",
+          "role": "bivša partnerka",
+          "text": "Gregor mi dolguje 15.000 €, to ve vsa dolina. Ampak tisti večer sem bila ves čas doma v Kranju."
+        },
+        {
+          "name": "Bojan Petek",
+          "role": "vodja žičnice",
+          "text": "Ob osmih sem prišel domov in nisem šel nikamor več. Gregorja sem klical ob desetih, ker so napovedali močan veter in bi jutri morda zaprli sedežnico. Kartico SERVIS-2 ima ratrakist Matej, dobil jo je prejšnji teden."
+        },
+        {
+          "name": "Rok Kavčič",
+          "role": "strojnik",
+          "text": "Strojnico sem zaprl ob 16:58. Radiator je bil prižgan, okno zaprto, zaboj z orodjem na polici, olje zaprto v omari. Zjutraj sem ob 7:12 odklenil s kartico SERVIS-1 in ga našel."
+        }
+      ]
+    },
+    "lock-sheet": {
+      "title": "Tehnični list ključavnice",
+      "short": "Vrata strojnice",
+      "agency": "EZK Varnostni sistemi d.o.o. · tehnični list",
+      "caseNo": "Model EZK-200",
+      "date": "vgrajeno 2019",
+      "fields": [
+        [
+          "Tip",
+          "elektromehanska samozaklepna ključavnica"
+        ],
+        [
+          "Zaklepanje",
+          "samodejno, ko se vrata zaprejo"
+        ],
+        [
+          "Odklep od zunaj",
+          "samo s servisno kartico"
+        ],
+        [
+          "Izhod od znotraj",
+          "vedno s kljuko, brez kartice (panična funkcija)"
+        ],
+        [
+          "Dnevnik",
+          "beleži odklep s kartico ter vsako odprtje in zaprtje vrat"
+        ]
+      ],
+      "findings": [
+        "Zaprta vrata so vedno zaklenjena, ne glede na to, kdo jih je zaprl.",
+        "Oseba v prostoru lahko kadar koli odide brez kartice. Vrata se za njo sama zaklenejo.",
+        "Odklep od zunaj brez kartice ni mogoč."
+      ],
+      "signature": "servisna služba EZK"
+    },
+    "access-log": {
+      "title": "Dnevnik vrat strojnice",
+      "short": "Izpis od 15. 1. do 16. 1.",
+      "header": "EZK-200 · zgornja postaja · strojnica",
+      "meta": "izpis 16. 1. ob 10:05",
+      "columns": [
+        "Datum",
+        "Ura",
+        "Dogodek",
+        "Kartica"
+      ],
+      "rows": [
+        [
+          "15. 1.",
+          "06:52:14",
+          "ODKLEP",
+          "SERVIS-1"
+        ],
+        [
+          "15. 1.",
+          "06:52:17",
+          "ODPRTO",
+          ""
+        ],
+        [
+          "15. 1.",
+          "07:31:40",
+          "ZAPRTO",
+          ""
+        ],
+        [
+          "15. 1.",
+          "16:40:02",
+          "ODKLEP",
+          "SERVIS-1"
+        ],
+        [
+          "15. 1.",
+          "16:40:05",
+          "ODPRTO",
+          ""
+        ],
+        [
+          "15. 1.",
+          "16:58:31",
+          "ZAPRTO",
+          ""
+        ],
+        [
+          "15. 1.",
+          "22:31:07",
+          "ODKLEP",
+          "SERVIS-2"
+        ],
+        [
+          "15. 1.",
+          "22:31:10",
+          "ODPRTO",
+          ""
+        ],
+        [
+          "15. 1.",
+          "22:31:41",
+          "ZAPRTO",
+          ""
+        ],
+        [
+          "15. 1.",
+          "22:44:18",
+          "ODPRTO",
+          "(od znotraj)"
+        ],
+        [
+          "15. 1.",
+          "22:44:25",
+          "ZAPRTO",
+          ""
+        ],
+        [
+          "16. 1.",
+          "07:12:03",
+          "ODKLEP",
+          "SERVIS-1"
+        ],
+        [
+          "16. 1.",
+          "07:12:05",
+          "ODPRTO",
+          ""
+        ]
+      ],
+      "notes": [
+        "SERVIS-1: strojnik R. Kavčič. SERVIS-2: rezervna kartica. VODJA: vodja žičnice.",
+        "Kartica VODJA v tem obdobju ni bila uporabljena."
+      ]
+    },
+    "autopsy": {
+      "title": "Predhodno obdukcijsko poročilo",
+      "short": "Vzrok in čas smrti",
+      "agency": "Oddelek za sodno medicino",
+      "caseNo": "Obd. 27/0116",
+      "date": "16. 1., 18:40",
+      "fields": [
+        [
+          "Pokojni",
+          "Gregor Rozman, 52 let"
+        ],
+        [
+          "Ocenjen čas smrti",
+          "med 23:00 in 2:00"
+        ],
+        [
+          "Vzrok smrti",
+          "podhladitev ob hudi poškodbi glave"
+        ],
+        [
+          "Alkohol v krvi",
+          "0,3 ‰"
+        ]
+      ],
+      "findings": [
+        "V zatilju sta dve ločeni udarnini, 6 cm narazen. Nastali sta z dvema udarcema s težkim kovinskim predmetom od zadaj.",
+        "Poškodb ni mogoče razložiti z enim padcem na tla ali s padcem zaboja s police.",
+        "Po udarcih je bil Gregor najverjetneje nezavesten. Umrl je več ur pozneje zaradi mraza.",
+        "Na podplatih čevljev ni sledi olja. Gregor po olju ni hodil.",
+        "Viličasti ključ 36 mm ima na glavi Gregorjevo kri. Ročaj je obrisan, prstnih odtisov ni."
+      ],
+      "signature": "dr. N. Lesjak, specialistka sodne medicine"
+    },
+    "gregor-phone": {
+      "title": "Gregorjev telefon",
+      "short": "Sporočila, najden na polnilcu v koči",
+      "pick": "Izberi telefon",
+      "you": "Ti",
+      "back": "Nazaj",
+      "messagesApp": "Sporočila",
+      "phones": [
+        {
+          "owner": "Gregor",
+          "skin": "silver",
+          "threads": [
+            {
+              "contact": "Tjaša",
+              "messages": [
+                {
+                  "from": "them",
+                  "text": "Gregor, 15.000 €. Do petka. Ali pa ti bom uničila življenje, prisežem.",
+                  "time": "sre 13. 1. 19:40"
+                },
+                {
+                  "from": "me",
+                  "text": "Nimam. Počakaj do konca sezone.",
+                  "time": "19:52",
+                  "status": "Prebrano 19:53"
+                },
+                {
+                  "from": "them",
+                  "text": "Zakaj ne odgovarjaš??",
+                  "time": "pet 15. 1. 22:47"
+                },
+                {
+                  "from": "them",
+                  "text": "Pismo od odvetnice imaš v nabiralniku v dolini. Do 1. 2. ali greva na sodišče.",
+                  "time": "23:41"
+                }
+              ]
+            },
+            {
+              "contact": "Matej",
+              "messages": [
+                {
+                  "from": "them",
+                  "text": "Weber je zvišal na 1,2 milijona. Zvečer se pogovoriva. Zadnjič.",
+                  "time": "pet 15. 1. 17:02"
+                },
+                {
+                  "from": "me",
+                  "text": "Odgovor je isti. Očetove zemlje ne prodam.",
+                  "time": "17:10",
+                  "status": "Prebrano 17:11"
+                },
+                {
+                  "from": "them",
+                  "text": "Premisli. Res nimaš več izbire.",
+                  "time": "21:20"
+                }
+              ]
+            },
+            {
+              "contact": "Ana",
+              "messages": [
+                {
+                  "from": "them",
+                  "text": "Gregor, a mi lahko jutri izplačaš vsaj decembrsko plačo? 😕",
+                  "time": "pet 15. 1. 21:35"
+                }
+              ]
+            },
+            {
+              "contact": "Bojan (žičnica)",
+              "messages": [
+                {
+                  "from": "them",
+                  "text": "Gregor, jutri sedežnica vozi od 8:30.",
+                  "time": "tor 12. 1. 18:05"
+                },
+                {
+                  "from": "me",
+                  "text": "Ok, hvala.",
+                  "time": "18:20",
+                  "status": "Prebrano 18:21"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gregor-calls": {
+      "title": "Gregorjevi klici",
+      "short": "Seznam klicev, pet 15. 1.",
+      "owner": "Gregor · Nedavni klici",
+      "directions": {
+        "out": "Odhodni",
+        "in": "Dohodni",
+        "missed": "Zgrešeni"
+      },
+      "calls": [
+        {
+          "time": "22:46",
+          "contact": "Tjaša",
+          "dir": "missed",
+          "duration": ""
+        },
+        {
+          "time": "21:58",
+          "contact": "Bojan (žičnica)",
+          "dir": "in",
+          "duration": "1:12"
+        },
+        {
+          "time": "17:40",
+          "contact": "Matej",
+          "dir": "in",
+          "duration": "0:48"
+        },
+        {
+          "time": "14:32",
+          "contact": "Inšpektorat (urad)",
+          "dir": "out",
+          "duration": "2:10"
+        },
+        {
+          "time": "11:05",
+          "contact": "Dobavitelj pijač",
+          "dir": "out",
+          "duration": "3:02"
+        }
+      ]
+    },
+    "ana-story": {
+      "title": "Anin Instagram",
+      "short": "Zgodba ob 20:20",
+      "username": "ana.zupan",
+      "time": "20:20",
+      "location": "Koča na Javorju",
+      "text": "Petkova večerja v koči 🏔️ vzdušje … napeto 😬",
+      "alt": "Selfie natakarice Ane v leseni jedilnici koče. Za njo za mizo sedita Gregor v kariranem flanelu in Matej v oranžno-črni delovni jakni in kapi. Nagnjena sta drug k drugemu in se prepirata.",
+      "caption": "Zgodba, objavljena ob 20:20."
+    },
+    "investor-email": {
+      "title": "Ponudba investitorja",
+      "short": "E-mail bratoma Rozman",
+      "from": "Markus Weber, Alpenresort Invest GmbH",
+      "to": "Gregor Rozman, Matej Rozman",
+      "date": "pon 11. 1. ob 9:14",
+      "subject": "Končna ponudba – zemljišče ob zgornji postaji",
+      "labels": {
+        "from": "Od",
+        "to": "Za",
+        "date": "Datum",
+        "attachment": "",
+        "reply": ""
+      },
+      "body": [
+        "Spoštovana gospoda Rozman,",
+        "za zemljišče ob zgornji postaji (parc. št. 1123 in 1124) vam ponujamo 1.200.000 €. To je naša končna ponudba.",
+        "Pogodbo morata podpisati oba solastnika. Ponudba velja do 31. 1.",
+        "Gospod Matej Rozman je ponudbo že sprejel. Prosim, gospod Gregor, za vaš odgovor.",
+        "Lep pozdrav, Markus Weber"
+      ]
+    },
+    "parking-cam1": {
+      "title": "Kamera CAM-P1",
+      "short": "Parkirišče v dolini, 23:38",
+      "timestamp": "15. 1. ob 23:38",
+      "alt": "Nočni posnetek nadzorne kamere: zasneženo parkirišče ob spodnji postaji, pod nadstreškom vrsta motornih sani. Rdeč renault clio s prižganimi lučmi stoji ob lesenem stojalu z nabiralniki.",
+      "caption": "Kamera CAM-P1 na parkirišču spodnje postaje."
+    },
+    "glove-photo": {
+      "title": "Rokavica ob progi",
+      "short": "Najdena 16. 1. ob 8:40",
+      "timestamp": "16. 1. ob 8:40",
+      "alt": "Roza smučarska rokavica napol v snegu ob urejeni progi, ob njej rumena oznaka 4 in ravnilo.",
+      "caption": "Najdena ob servisni cesti, 300 m pod zgornjo postajo."
+    },
+    "key-register": {
+      "title": "Knjiga izdaje kartic",
+      "short": "Pisarna spodnje postaje",
+      "header": "Žičnica Javor · evidenca kartic in ključev",
+      "meta": "stran 14",
+      "columns": [
+        "Datum",
+        "Kartica / ključ",
+        "Izdano",
+        "Vrnjeno",
+        "Podpis"
+      ],
+      "rows": [
+        [
+          "3. 11.",
+          "SERVIS-1",
+          "R. Kavčič (strojnik)",
+          "—",
+          "R. K."
+        ],
+        [
+          "3. 11.",
+          "VODJA",
+          "B. Petek (vodja)",
+          "—",
+          "B. P."
+        ],
+        [
+          "9. 1.",
+          "SERVIS-2",
+          "M. Rozman (ratrak, popravilo na vrhu)",
+          "",
+          "M. R."
+        ],
+        [
+          "14. 1.",
+          "SERVIS-2",
+          "",
+          "vrnil M. Rozman, prevzel B. Petek",
+          "M. R. / B. P."
+        ],
+        [
+          "14. 1.",
+          "sani MS-1 do MS-6 (ključi)",
+          "ostanejo v pisarni",
+          "—",
+          "B. P."
+        ]
+      ],
+      "notes": [
+        "Rezervne kartice in ključi sani visijo v omarici v pisarni. Ključ pisarne imata vodja in strojnik."
+      ]
+    },
+    "snowcat-gps": {
+      "title": "GPS ratraka R-1",
+      "short": "Matejeva nočna izmena",
+      "header": "Sledenje vozil · Žičnica Javor",
+      "meta": "R-1 · voznik M. Rozman",
+      "columns": [
+        "Ura",
+        "Lokacija",
+        "Hitrost"
+      ],
+      "rows": [
+        [
+          "21:12",
+          "Koča na Javorju – odhod",
+          "6 km/h"
+        ],
+        [
+          "21:20",
+          "Proga 3 – zgornji del",
+          "9 km/h"
+        ],
+        [
+          "21:55",
+          "Proga 4 – spodnji del",
+          "8 km/h"
+        ],
+        [
+          "22:20",
+          "Proga 4 – zgornji del",
+          "7 km/h"
+        ],
+        [
+          "22:37–22:41",
+          "Zgornja postaja – mimo, 40 m",
+          "6 km/h"
+        ],
+        [
+          "22:45",
+          "Proga 1 – začetek",
+          "7 km/h"
+        ],
+        [
+          "23:15",
+          "Proga 1 – sredina",
+          "9 km/h"
+        ],
+        [
+          "23:50",
+          "Proga 2 – spodnji del",
+          "8 km/h"
+        ],
+        [
+          "00:05",
+          "Garaža ratraka – motor ugasnjen",
+          "0 km/h"
+        ]
+      ],
+      "notes": [
+        "Najdaljši postanek med 21:12 in 00:05: 2 min 10 s, ob 23:31 na progi 1."
+      ]
+    },
+    "snowmobile-gps": {
+      "title": "GPS motornih sani",
+      "short": "Sani MS-1 do MS-6, noč s 15. na 16. 1.",
+      "header": "Sledenje vozil · Žičnica Javor",
+      "meta": "sani nimajo osebnih kartic voznikov",
+      "columns": [
+        "Sani",
+        "Ura",
+        "Lokacija",
+        "Dogodek"
+      ],
+      "rows": [
+        [
+          "MS-1, MS-3–MS-6",
+          "16:55–07:40",
+          "Spodnja postaja, nadstrešek",
+          "brez premikov"
+        ],
+        [
+          "MS-2",
+          "22:05",
+          "Spodnja postaja",
+          "odhod"
+        ],
+        [
+          "MS-2",
+          "22:13",
+          "Servisna cesta – sredina",
+          "vožnja navzgor"
+        ],
+        [
+          "MS-2",
+          "22:24",
+          "Zgornja postaja",
+          "postanek"
+        ],
+        [
+          "MS-2",
+          "22:47",
+          "Zgornja postaja",
+          "odhod"
+        ],
+        [
+          "MS-2",
+          "22:55",
+          "Servisna cesta – sredina",
+          "vožnja navzdol"
+        ],
+        [
+          "MS-2",
+          "23:02",
+          "Spodnja postaja, nadstrešek",
+          "motor ugasnjen"
+        ]
+      ]
+    },
+    "dashcam": {
+      "title": "Kamera ratraka",
+      "short": "R-1, 22:39",
+      "timestamp": "15. 1. ob 22:39",
+      "alt": "Nočni posnetek iz kabine ratraka: v soju žarometov zgornja postaja, eno okno ob strani je osvetljeno, pred vrati stojijo motorne sani s temno rdečim sedežem.",
+      "caption": "Posnetek kamere v ratraku R-1, ki je peljal mimo zgornje postaje."
+    },
+    "parking-cam2": {
+      "title": "Kamera CAM-P2",
+      "short": "Dnevnik vozil, parkirišče v dolini",
+      "header": "CAM-P2 · samodejno zaznavanje vozil",
+      "meta": "15.–16. 1.",
+      "alt": "Nočni posnetek nadzorne kamere: srebrna škoda octavia karavan z okroglo zeleno nalepko na vratih stoji ob nadstrešku z motornimi sanmi.",
+      "columns": [
+        "Ura",
+        "Dogodek",
+        "Vozilo"
+      ],
+      "rows": [
+        [
+          "16:58",
+          "odhod",
+          "Toyota Hilux, bela"
+        ],
+        [
+          "22:02",
+          "prihod",
+          "Škoda Octavia karavan, srebrna, zelena nalepka na vratih"
+        ],
+        [
+          "22:05",
+          "sani zapustijo nadstrešek",
+          "oseba v temni jakni s čelado, obraz ni viden"
+        ],
+        [
+          "23:02",
+          "sani se vrnejo pod nadstrešek",
+          ""
+        ],
+        [
+          "23:09",
+          "odhod",
+          "Škoda Octavia karavan, srebrna"
+        ],
+        [
+          "23:38",
+          "prihod",
+          "Renault Clio, rdeč"
+        ],
+        [
+          "23:46",
+          "odhod",
+          "Renault Clio, rdeč"
+        ],
+        [
+          "00:12",
+          "odhod",
+          "Dacia Duster, siva"
+        ],
+        [
+          "07:00",
+          "prihod",
+          "Toyota Hilux, bela"
+        ]
+      ],
+      "notes": [
+        "Zgoraj: posnetek ob 22:02."
+      ]
+    },
+    "vehicles": {
+      "title": "Seznam službenih vozil",
+      "short": "Kdo vozi kaj",
+      "header": "Žičnica Javor · vozni park",
+      "meta": "stanje 1. 1.",
+      "columns": [
+        "Vozilo",
+        "Uporabnik",
+        "Opomba"
+      ],
+      "rows": [
+        [
+          "Škoda Octavia karavan, srebrna",
+          "B. Petek (vodja žičnice)",
+          "zelena nalepka »Javor« na vratih"
+        ],
+        [
+          "Toyota Hilux, bela",
+          "R. Kavčič (vzdrževanje)",
+          ""
+        ],
+        [
+          "Dacia Duster, siva",
+          "ekipa ratrakov (M. Rozman, D. Hodžić)",
+          ""
+        ],
+        [
+          "Ratrak R-1",
+          "nočna izmena",
+          "kamera v kabini"
+        ],
+        [
+          "Motorne sani MS-1 do MS-6",
+          "skupna raba",
+          "ključi v pisarni"
+        ]
+      ]
+    },
+    "statements-2": {
+      "title": "Dopolnilne izjave",
+      "short": "Zaslišanja, ned 17. 1.",
+      "header": "Policijska uprava · zapisnik o dopolnilnih izjavah",
+      "entries": [
+        {
+          "name": "Rok Kavčič",
+          "role": "strojnik",
+          "text": "Gregorju sem v sredo napisal, da zavor nihče ni pregledal že dve leti. Bal sem se za službo, zato mi je obljubil, da bo sporočila izbrisal. V četrtek popoldne sta se z Bojanom pol ure zaprla v pisarno. Ko je Gregor odšel, je bil Bojan bled kot zid."
+        },
+        {
+          "name": "Mojca Petek",
+          "role": "Bojanova žena",
+          "text": "Bojan je bil ves petkov večer doma z mano. Gledala sva televizijo in šla skupaj spat."
+        },
+        {
+          "name": "Matej Rozman",
+          "role": "brat",
+          "text": "V strojnici je gorela luč, ja. Mislil sem, da jo je Rok pozabil ugasniti. Sani? Nisem gledal. Kartico SERVIS-2 sem v sredo vrnil v pisarno, podpisal sem se."
+        },
+        {
+          "name": "Tjaša Kralj",
+          "role": "bivša partnerka",
+          "text": "Lagala sem, ker sem se ustrašila. Ob pol dvanajstih sem bila pri spodnji postaji, ampak samo nekaj minut, da sem v nabiralnik vrgla pismo odvetnice. Gor nisem šla."
+        }
+      ]
+    },
+    "phones-2": {
+      "title": "Zaseženi telefoni",
+      "short": "Matej, Tjaša, Bojan, Rok, Ana",
+      "pick": "Izberi telefon",
+      "you": "Ti",
+      "back": "Nazaj",
+      "messagesApp": "Sporočila",
+      "phones": [
+        {
+          "owner": "Matej",
+          "skin": "green",
+          "threads": [
+            {
+              "contact": "Weber (investitor)",
+              "messages": [
+                {
+                  "from": "me",
+                  "text": "Brat ne bo podpisal. Žal mi je.",
+                  "time": "pet 15. 1. 23:55",
+                  "status": "Prebrano 23:58"
+                },
+                {
+                  "from": "them",
+                  "text": "Škoda. Ponudba velja do 31. 1.",
+                  "time": "23:58"
+                }
+              ]
+            },
+            {
+              "contact": "Gregor",
+              "messages": [
+                {
+                  "from": "me",
+                  "text": "Weber je zvišal na 1,2 milijona. Zvečer se pogovoriva. Zadnjič.",
+                  "time": "pet 15. 1. 17:02",
+                  "status": "Prebrano 17:03"
+                },
+                {
+                  "from": "them",
+                  "text": "Odgovor je isti. Očetove zemlje ne prodam.",
+                  "time": "17:10"
+                },
+                {
+                  "from": "me",
+                  "text": "Premisli. Res nimaš več izbire.",
+                  "time": "21:20"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "owner": "Tjaša",
+          "skin": "rose",
+          "threads": [
+            {
+              "contact": "Odvetnica Novak",
+              "messages": [
+                {
+                  "from": "them",
+                  "text": "Pismo je podpisano. Lahko ga dostavite osebno.",
+                  "time": "pet 15. 1. 18:10"
+                },
+                {
+                  "from": "me",
+                  "text": "Nesem ga še nocoj v njegov nabiralnik v dolini.",
+                  "time": "18:15",
+                  "status": "Prebrano 18:16"
+                }
+              ]
+            },
+            {
+              "contact": "Gregor",
+              "messages": [
+                {
+                  "from": "me",
+                  "text": "Zakaj ne odgovarjaš??",
+                  "time": "pet 15. 1. 22:47"
+                },
+                {
+                  "from": "me",
+                  "text": "Pismo od odvetnice imaš v nabiralniku v dolini. Do 1. 2. ali greva na sodišče.",
+                  "time": "23:41"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "owner": "Bojan",
+          "skin": "blue",
+          "threads": [
+            {
+              "contact": "Mojca ❤",
+              "messages": [
+                {
+                  "from": "them",
+                  "text": "Si že na poti domov? Jaz grem spat.",
+                  "time": "pet 15. 1. 22:50"
+                },
+                {
+                  "from": "me",
+                  "text": "Še malo, urejam papirje v pisarni.",
+                  "time": "23:21",
+                  "status": "Prebrano 23:21"
+                },
+                {
+                  "from": "them",
+                  "text": "Zakaj pa pereš ob polnoči? 😂",
+                  "time": "23:52"
+                },
+                {
+                  "from": "me",
+                  "text": "Polil sem se s kavo.",
+                  "time": "23:53",
+                  "status": "Prebrano 23:53"
+                }
+              ]
+            },
+            {
+              "contact": "Rok (strojnik)",
+              "messages": [
+                {
+                  "from": "me",
+                  "text": "Rok, zjutraj ti odpri strojnico, jaz pridem kasneje.",
+                  "time": "sob 16. 1. 06:30",
+                  "status": "Prebrano 06:41"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "owner": "Rok",
+          "skin": "silver",
+          "threads": [
+            {
+              "contact": "Gregor (koča)",
+              "messages": [
+                {
+                  "from": "me",
+                  "text": "Gregor, zavor na sedežnici ni nihče pregledal že dve leti. Papirje podpisuje šef. Jaz nisem nič rekel, prav?",
+                  "time": "sre 13. 1. 21:14",
+                  "status": "Prebrano 21:30"
+                },
+                {
+                  "from": "them",
+                  "text": "Hvala, Rok. Ne skrbi, tebe ne omenim.",
+                  "time": "21:32"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "owner": "Ana",
+          "skin": "green",
+          "threads": [
+            {
+              "contact": "Žiga ❤",
+              "messages": [
+                {
+                  "from": "me",
+                  "text": "Kličem zdaj 📹",
+                  "time": "pet 15. 1. 22:14"
+                },
+                {
+                  "from": "me",
+                  "text": "📹 Video klic",
+                  "time": "22:15",
+                  "status": "trajanje 50:12"
+                },
+                {
+                  "from": "them",
+                  "text": "Lahko noč ❤",
+                  "time": "23:06"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "laptop-draft": {
+      "title": "Osnutek e-maila",
+      "short": "Gregorjev prenosnik",
+      "from": "Gregor Rozman",
+      "to": "Inšpektorat za žičniške naprave",
+      "date": "pet 15. 1. ob 19:12",
+      "subject": "Prijava: sedežnica Javor – neopravljeni pregledi zavor",
+      "status": "Osnutek · ni poslano",
+      "labels": {
+        "from": "Od",
+        "to": "Za",
+        "date": "Shranjeno",
+        "attachment": "",
+        "reply": ""
+      },
+      "body": [
+        "Spoštovani,",
+        "kot najemnik koče ob zgornji postaji sedežnice Javor prijavljam, da letni pregledi zavor in vrvi v zadnjih dveh letih niso bili opravljeni, čeprav so v servisni knjigi vpisani kot opravljeni.",
+        "Vpise je podpisal vodja žičnice Bojan Petek. Izvajalec na računih je podjetje Servis Alpe d.o.o. Za delo, ki ni bilo opravljeno, je bilo plačanih več kot 30.000 €.",
+        "S to sedežnico se vsako soboto pelje več kot 600 ljudi.",
+        "V ponedeljek vam osebno prinesem fotografije zavor in kopije računov.",
+        "Gregor Rozman, Koča na Javorju"
+      ]
+    },
+    "service-book": {
+      "title": "Servisna knjiga sedežnice",
+      "short": "Vpisi o pregledih",
+      "header": "Sedežnica Javor · servisna knjiga",
+      "meta": "izpis zadnjih vpisov",
+      "columns": [
+        "Datum",
+        "Delo",
+        "Izvajalec",
+        "Podpis"
+      ],
+      "rows": [
+        [
+          "14. 11. 2025",
+          "menjava olja v reduktorju",
+          "lastno vzdrževanje",
+          "R. Kavčič"
+        ],
+        [
+          "2. 12. 2025",
+          "letni pregled zavor in vrvi – brez pripomb",
+          "Servis Alpe d.o.o.",
+          "B. Petek"
+        ],
+        [
+          "20. 11. 2026",
+          "menjava olja v reduktorju",
+          "lastno vzdrževanje",
+          "R. Kavčič"
+        ],
+        [
+          "1. 12. 2026",
+          "letni pregled zavor in vrvi – brez pripomb",
+          "Servis Alpe d.o.o.",
+          "B. Petek"
+        ]
+      ],
+      "notes": [
+        "Pregled zavor traja dva dni, sedežnica med pregledom ne sme voziti.",
+        "Dnevnik obratovanja: 1. 12. 2026 je sedežnica vozila od 8:30 do 16:00 (testne vožnje pred sezono)."
+      ]
+    },
+    "invoice": {
+      "title": "Račun za pregled zavor",
+      "short": "Servis Alpe d.o.o.",
+      "header": "Servis Alpe d.o.o. · Log pod Javorjem 14 · direktorica: Mojca Petek",
+      "meta": "račun št. 2026-118",
+      "columns": [
+        "Postavka",
+        "Količina",
+        "Znesek"
+      ],
+      "rows": [
+        [
+          "Letni pregled zavor in vrvi – sedežnica Javor",
+          "1",
+          "15.600,00 €"
+        ],
+        [
+          "Potni stroški",
+          "1",
+          "420,00 €"
+        ],
+        [
+          "DDV 22 %",
+          "",
+          "3.524,40 €"
+        ],
+        [
+          "Skupaj",
+          "",
+          "19.544,40 €"
+        ]
+      ],
+      "notes": [
+        "Izdano 3. 12. 2026. Plačilo odobril: B. Petek, 15. 12. 2026.",
+        "Prejšnji račun za enako delo (2025): 15.100 € brez DDV."
+      ]
+    },
+    "jacket-photo": {
+      "title": "Matejeva bunda",
+      "short": "Zasežena 16. 1.",
+      "timestamp": "16. 1. ob 14:20",
+      "alt": "Oranžno-črna delovna bunda z odsevnimi trakovi, na desnem rokavu in žepu velik temno rdeč madež.",
+      "caption": "Bunda je bila v Matejevem ratraku. Madež je poslan v laboratorij."
+    },
+    "lab-report": {
+      "title": "Laboratorijsko poročilo",
+      "short": "Bunda, ključ, rokavica",
+      "agency": "Nacionalni forenzični laboratorij",
+      "caseNo": "Lab. 27-0042",
+      "date": "18. 1.",
+      "fields": [
+        [
+          "Predmeti",
+          "bunda (M. Rozman), viličasti ključ 36 mm, roza rokavica"
+        ]
+      ],
+      "findings": [
+        "Bunda: rdeč madež je hidravlično olje, enako kot v ratraku R-1. Krvi ni.",
+        "Ključ: na glavi je Gregorjeva kri. Na ročaju so vlakna temno modre poliestrske tkanine, kakršna se uporablja za softshell jakne.",
+        "Rokavica: otroška velikost (6–8 let). Na njej ni bioloških sledi, povezanih s primerom."
+      ],
+      "signature": "forenzik J. Furlan"
+    },
+    "lawyer-letter": {
+      "title": "Pismo odvetnice",
+      "short": "Najdeno v nabiralniku v dolini",
+      "agency": "Odvetniška pisarna Novak",
+      "caseNo": "Opomin pred tožbo",
+      "date": "15. 1.",
+      "fields": [
+        [
+          "Za",
+          "Gregor Rozman, Koča na Javorju"
+        ],
+        [
+          "V imenu",
+          "Tjaša Kralj"
+        ],
+        [
+          "Zahtevek",
+          "vračilo posojila 15.000 €"
+        ],
+        [
+          "Rok",
+          "1. 2."
+        ]
+      ],
+      "findings": [
+        "Če zneska ne vrnete do 1. 2., bomo vložili tožbo.",
+        "Pismo je bilo najdeno v nabiralniku koče pri spodnji postaji 16. 1. ob 11:00."
+      ],
+      "signature": "odv. Katja Novak"
+    }
+  },
+  "questions": {
+    "who": {
+      "label": "Kdo je ubil Gregorja?"
+    },
+    "how": {
+      "label": "Kako je storilec prišel do zgornje postaje?",
+      "options": {
+        "snowcat": "Z ratrakom R-1",
+        "snowmobile": "Z motornimi sanmi MS-2 po servisni cesti",
+        "skitour": "Peš, s turnimi smučmi",
+        "lift": "S sedežnico, ki jo je ponoči zagnal"
+      }
+    },
+    "why": {
+      "label": "Zakaj?",
+      "options": {
+        "land": "Ker Gregor ni hotel prodati zemlje investitorju",
+        "debt": "Ker Gregor ni hotel vrniti 15.000 €",
+        "inspection": "Ker je Gregor hotel prijaviti ponarejene preglede zavor",
+        "wages": "Ker Gregor ni izplačal plač"
+      }
+    },
+    "card": {
+      "label": "Zakaj kartica SERVIS-2 ne dokazuje, da je kriv Matej?",
+      "options": {
+        "returned": "Matej jo je v sredo vrnil, od takrat je bila pri Bojanu",
+        "stolen": "Tjaša mu jo je ukradla iz ratraka",
+        "broken": "Kartica SERVIS-2 ne deluje",
+        "lent": "Matej jo je posodil Ani"
+      }
+    }
+  },
+  "hints": {
+    "hint-1": "Preberi tehnični list ključavnice in nato dnevnik vrat. Kaj v resnici pomeni, da so bila vrata zaklenjena?",
+    "hint-2": "Po obdukciji je Gregor umrl po 23:00. Kdo je odšel iz strojnice ob 22:44 in ali je potem kdo še vstopil?",
+    "hint-3": "Knjiga izdaje kartic ima za SERVIS-2 dve vrstici. Preberi obe in ju primerjaj z Bojanovo izjavo.",
+    "hint-4": "Primerjaj GPS motornih sani s kamero CAM-P2 in seznamom službenih vozil. Potem preberi sporočila na Bojanovem telefonu.",
+    "hint-5": "Kdo je podpisal preglede zavor in kdo vodi podjetje, ki je zanje izstavilo račun?"
+  },
+  "solution": {
+    "summary": "Bojan Petek, vodja žičnice, je ubil Gregorja, ker je Gregor ugotovil, da pregledi zavor na sedežnici dve leti niso bili opravljeni, Bojan pa jih je podpisoval in denar zanje nakazoval ženinemu podjetju.",
+    "reconstruction": [
+      {
+        "time": "13. 1.",
+        "text": "Strojnik Rok Gregorju napiše, da zavor nihče ni pregledal že dve leti."
+      },
+      {
+        "time": "14. 1.",
+        "text": "Matej vrne rezervno kartico SERVIS-2. Prevzame jo Bojan."
+      },
+      {
+        "time": "čet 15. 1.",
+        "text": "Gregor se pol ure pogovarja z Bojanom v pisarni. Pove mu, da gre v ponedeljek na inšpektorat."
+      },
+      {
+        "time": "19:12",
+        "text": "Gregor v prenosniku shrani osnutek prijave inšpektoratu."
+      },
+      {
+        "time": "20:45",
+        "text": "Gregor in Matej se skregata zaradi prodaje zemlje. Ob 21:10 Matej odpelje z ratrakom."
+      },
+      {
+        "time": "21:58",
+        "text": "Bojan pokliče Gregorja in ga povabi v strojnico ob pol enajstih, da mu »vse pokaže«."
+      },
+      {
+        "time": "22:02",
+        "text": "Bojan se s službeno octavio pripelje na parkirišče, ob 22:05 odpelje z motornimi sanmi MS-2."
+      },
+      {
+        "time": "22:31",
+        "text": "Bojan s kartico SERVIS-2 odklene strojnico. Gregorja dvakrat udari z viličastim ključem v zatilje."
+      },
+      {
+        "time": "22:35",
+        "text": "Zrežira nesrečo: prevrne zaboj z orodjem, razlije olje, izklopi radiator in odpre okno."
+      },
+      {
+        "time": "22:39",
+        "text": "Mimo pripelje Matejev ratrak. Kamera posname luč v strojnici in sani pred vrati."
+      },
+      {
+        "time": "22:44",
+        "text": "Bojan odide. Vrata se za njim sama zaklenejo. Gregor je nezavesten in umre zaradi podhladitve po 23:00."
+      },
+      {
+        "time": "23:02",
+        "text": "Sani so spet v dolini, ob 23:09 octavia odpelje. Bojan ženi napiše, da »ureja papirje v pisarni«."
+      },
+      {
+        "time": "23:38",
+        "text": "Tjaša za 8 minut pripelje do spodnje postaje in v Gregorjev nabiralnik vrže pismo odvetnice."
+      },
+      {
+        "time": "7:12",
+        "text": "Rok odklene strojnico s kartico SERVIS-1 in najde Gregorja."
+      }
+    ],
+    "contradictionsTitle": "Ključna protislovja",
+    "contradictions": [
+      "Bojan pravi, da ima kartico SERVIS-2 Matej. Knjiga izdaje kartic pokaže, da jo je Matej v sredo vrnil, prevzel pa jo je Bojan (dokaz 16).",
+      "Bojan pravi, da je bil od 20:00 doma. Kamera CAM-P2 ob 22:02 posname službeno octavio, ki jo vozi samo on (dokaza 20 in 21), sani MS-2 pa so bile od 22:24 do 22:47 na vrhu (dokaz 18).",
+      "Bojanova žena pravi, da je bil ves večer doma. Ob 22:50 mu sama piše: »Si že na poti domov?« (dokaza 22 in 23).",
+      "Bojan je Gregorja klical »zaradi napovedi vetra«, a je bila noč jasna in brez vetra (dokaz 1).",
+      "Na ključu so vlakna temno modre softshell jakne, kakršno nosi Bojan (dokaz 28).",
+      "Pregled zavor 1. 12. je vpisan kot opravljen, a je sedežnica tisti dan ves dan vozila. Račun je izstavilo podjetje Bojanove žene (dokaza 25 in 26)."
+    ],
+    "redHerringsTitle": "Lažne sledi",
+    "redHerrings": [
+      "Matej: »ne boš preživel« je pomenilo, da koča brez prodaje ne bo preživela zime. Ratrak se med 21:12 in 0:05 ni ustavil za več kot dve minuti, umor pa je trajal 13 minut. Rdeči madež na njegovi bundi je hidravlično olje.",
+      "Tjaša: lagala je, da je bila doma, a je bila na parkirišču samo 8 minut, ob 23:38. Sani so bile takrat že 36 minut v dolini, peš pa je do vrha 1 h 40 min.",
+      "Ana: od 22:15 do 23:05 je imela video klic s fantom in nima kartice za strojnico.",
+      "Roza rokavica ob progi je otroška. Izgubil jo je otrok na smučanju čez dan."
+    ]
+  }
+}

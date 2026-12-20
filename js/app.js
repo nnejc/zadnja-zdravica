@@ -1,8 +1,11 @@
 import { detectLang, loadLocale, makeTranslator } from './i18n.js';
 
-const CASE_ID = 'last-toast';
-const CASE_BASE = `cases/${CASE_ID}`;
-const STORAGE_KEY = `case:${CASE_ID}`;
+// The active case is chosen from the library (cases/index.json) via the URL hash.
+let CASE_ID = null;
+let CASE_BASE = '';
+let STORAGE_KEY = '';
+let library = []; // [{ id, data, ct }]
+let lang = 'sl';
 
 const app = document.getElementById('app');
 let t; // UI translator
@@ -21,6 +24,8 @@ const caseUrl = (path) => `${CASE_BASE}/${path}`;
 function freshState() {
   return {
     phase: 'start',
+    unlocked: 1,
+    checkpointMisses: 0,
     tab: 'evidence',
     startedAt: null,
     finishedAt: null,
@@ -33,9 +38,9 @@ function freshState() {
   };
 }
 
-function loadState() {
+function loadState(key = STORAGE_KEY) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(key);
     return raw ? { ...freshState(), ...JSON.parse(raw) } : freshState();
   } catch {
     return freshState();
@@ -66,6 +71,31 @@ function formatTime(ms) {
 
 function difficultyDots(level, max = 5) {
   return Array.from({ length: max }, (_, i) => `<span class="dot${i < level ? ' on' : ''}"></span>`).join('');
+}
+
+/** Case string that may be absent: returns undefined instead of the key. */
+function opt(key) {
+  return ct.has(key) ? ct(key) : undefined;
+}
+
+function evidencePhase(ev) {
+  return ev.phase || 1;
+}
+
+function visibleEvidence() {
+  return caseData.evidence.filter((ev) => evidencePhase(ev) <= state.unlocked);
+}
+
+function evidenceNumber(ev) {
+  return caseData.evidence.indexOf(ev) + 1;
+}
+
+function hintPhase(h) {
+  return typeof h === 'object' ? h.phase || 1 : 1;
+}
+
+function hintId(h) {
+  return typeof h === 'object' ? h.id : h;
 }
 
 function suspectName(id) {
@@ -141,6 +171,45 @@ function toast(text) {
 
 // ---------- screens ----------
 
+function caseStatus(entry) {
+  const saved = loadState(`case:${entry.id}`);
+  if (saved.phase === 'done' && saved.answers) {
+    const correct = entry.data.questions.filter((q) => saved.answers[q.id] === q.answer).length;
+    const rating = entry.data.ratings.find((r) => correct >= r.min).id;
+    return { cls: 'done', text: t(`reveal.ratings.${rating}`) };
+  }
+  if (saved.startedAt) return { cls: 'progress', text: t('library.inProgress') };
+  return { cls: 'new', text: t('library.new') };
+}
+
+function renderLibrary() {
+  app.innerHTML = `
+    <section class="screen library">
+      <h1 class="library-title">${esc(t('library.title'))}</h1>
+      <p class="muted center">${esc(t('library.lead'))}</p>
+      <ul class="case-list">
+        ${library
+          .map((entry) => {
+            const st = caseStatus(entry);
+            return `
+          <li>
+            <a class="case-card status-${st.cls}" href="#${esc(entry.id)}">
+              <span class="case-num">${esc(t('start.caseLabel', { number: entry.data.number }))}</span>
+              <strong>${esc(entry.ct('title'))}</strong>
+              <span class="tagline">${esc(entry.ct('tagline'))}</span>
+              <span class="case-meta">
+                <span class="dots" aria-label="${entry.data.difficulty}/5">${difficultyDots(entry.data.difficulty)}</span>
+                <span>⏱ ${esc(t('start.duration', { minutes: entry.data.estimatedMinutes }))}</span>
+              </span>
+              <span class="case-status">${esc(st.text)}</span>
+            </a>
+          </li>`;
+          })
+          .join('')}
+      </ul>
+    </section>`;
+}
+
 function renderStart() {
   const inProgress = state.phase !== 'start' || state.startedAt;
   app.innerHTML = `
@@ -159,6 +228,7 @@ function renderStart() {
           ${inProgress ? `<button class="btn ghost" data-action="restart">${esc(t('start.restart'))}</button>` : ''}
         </div>
       </div>
+      <a class="btn ghost back-library" href="#">← ${esc(t('library.all'))}</a>
     </section>`;
 }
 
@@ -182,17 +252,16 @@ function renderIntro() {
     </section>`;
 }
 
-function renderEvidenceList() {
+function evidenceCards(items) {
   return `
-    <h2>${esc(t('evidence.title'))}</h2>
     <ul class="evidence-grid">
-      ${caseData.evidence
-        .map((ev, i) => {
+      ${items
+        .map((ev) => {
           const opened = state.opened.includes(ev.id);
           return `
           <li>
             <button class="evidence-card type-${ev.type}${opened ? ' opened' : ''}" data-action="open-evidence" data-id="${ev.id}">
-              <span class="ev-num">${esc(t('evidence.number', { n: i + 1 }))}</span>
+              <span class="ev-num">${esc(t('evidence.number', { n: evidenceNumber(ev) }))}</span>
               <span class="ev-icon" aria-hidden="true">${typeIcon(ev.type)}</span>
               <strong>${esc(ct(`evidence.${ev.id}.title`))}</strong>
               <span class="ev-short">${esc(ct(`evidence.${ev.id}.short`))}</span>
@@ -202,6 +271,43 @@ function renderEvidenceList() {
         })
         .join('')}
     </ul>`;
+}
+
+function renderCheckpoint() {
+  const cp = caseData.checkpoint;
+  if (state.unlocked > 1) {
+    return `<div class="checkpoint solved"><span class="label">✓ ${esc(ct('checkpoint.title'))}</span><p>${esc(ct('checkpoint.solved'))}</p></div>`;
+  }
+  return `
+    <form class="checkpoint" data-form="checkpoint">
+      <span class="label">🔒 ${esc(ct('checkpoint.title'))}</span>
+      <p>${esc(ct('checkpoint.lead'))}</p>
+      <fieldset>
+        <legend>${esc(ct('checkpoint.label'))}</legend>
+        ${cp.options
+          .map(
+            (o) => `
+          <label class="choice">
+            <input type="radio" name="checkpoint" value="${o}">
+            <span>${esc(ct(`checkpoint.options.${o}`))}</span>
+          </label>`
+          )
+          .join('')}
+      </fieldset>
+      <button type="submit" class="btn primary">${esc(t('checkpoint.submit'))}</button>
+      ${state.checkpointMisses ? `<p class="muted small">${esc(t('checkpoint.misses', { n: state.checkpointMisses }))}</p>` : ''}
+    </form>`;
+}
+
+function renderEvidenceList() {
+  const phase1 = caseData.evidence.filter((ev) => evidencePhase(ev) === 1);
+  if (!caseData.checkpoint) return `<h2>${esc(t('evidence.title'))}</h2>${evidenceCards(phase1)}`;
+  const phase2 = caseData.evidence.filter((ev) => evidencePhase(ev) === 2);
+  return `
+    <h2>${esc(t('evidence.title'))}</h2>
+    ${evidenceCards(phase1)}
+    ${renderCheckpoint()}
+    ${state.unlocked > 1 ? `<h2 class="phase-title">${esc(ct('checkpoint.phase2Title'))}</h2>${evidenceCards(phase2)}` : ''}`;
 }
 
 function typeIcon(type) {
@@ -219,6 +325,7 @@ function typeIcon(type) {
       audio: '🎙',
       email: '✉️',
       social: '📱',
+      table: '📋',
     }[type] || '📁'
   );
 }
@@ -264,10 +371,13 @@ function renderHints() {
     <p class="muted">${esc(t('hints.lead'))}</p>
     <ol class="hints">
       ${caseData.hints
-        .map((id, i) => {
+        .map((h, i) => {
           const n = i + 1;
           if (i < state.hintsUsed) {
-            return `<li class="hint open"><span class="label">${esc(t('hints.hint', { n }))}</span><p>${esc(ct(`hints.${id}`))}</p></li>`;
+            return `<li class="hint open"><span class="label">${esc(t('hints.hint', { n }))}</span><p>${esc(ct(`hints.${hintId(h)}`))}</p></li>`;
+          }
+          if (hintPhase(h) > state.unlocked) {
+            return `<li class="hint locked"><span class="muted small">🔒 ${esc(t('hints.phaseLocked', { n }))}</span></li>`;
           }
           const next = i === state.hintsUsed;
           return `<li class="hint locked">
@@ -284,6 +394,9 @@ function optionLabel(question, option) {
 }
 
 function renderAccuse() {
+  if (caseData.checkpoint && state.unlocked < 2) {
+    return `<h2>${esc(t('accuse.title'))}</h2><p class="muted">🔒 ${esc(t('checkpoint.accuseLocked'))}</p>`;
+  }
   return `
     <h2>${esc(t('accuse.title'))}</h2>
     <p class="muted">${esc(t('accuse.lead'))}</p>
@@ -377,7 +490,7 @@ function renderEvidenceBody(ev) {
           <p class="center small">${esc(k('footer'))}</p>
         </article>`;
     case 'image':
-      return `${mediaImage(ev.src, k('alt'), { timestamp: k('timestamp'), variant: ev.id === 'cloakroom-cctv' ? 'cctv' : 'photo' })}
+      return `${mediaImage(ev.src, k('alt'), { timestamp: k('timestamp'), variant: ev.variant || (ev.id === 'cloakroom-cctv' ? 'cctv' : 'photo') })}
         <p class="caption">${esc(k('caption'))}</p>`;
     case 'video':
       return `
@@ -492,6 +605,22 @@ function renderEvidenceBody(ev) {
     }
     case 'floorplan':
       return renderFloorPlan(ev, k);
+    case 'table': {
+      const notes = opt(`evidence.${ev.id}.notes`);
+      return `
+        <article class="doc-paper table-doc">
+          <header><span>${esc(k('header'))}</span><span>${esc(opt(`evidence.${ev.id}.meta`) || '')}</span></header>
+          <h3>${esc(k('title'))}</h3>
+          ${ev.src ? mediaImage(ev.src, k('alt'), { variant: ev.variant || 'photo' }) : ''}
+          <div class="scroll">
+            <table>
+              <thead><tr>${k('columns').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+              <tbody>${k('rows').map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+          ${notes ? `<ul class="table-notes">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+        </article>`;
+    }
     case 'calllog': {
       const dirs = k('directions');
       const arrows = { out: '↗', in: '↙', missed: '✕' };
@@ -536,7 +665,8 @@ function renderEvidenceBody(ev) {
         </div>`;
     case 'email': {
       const lb = k('labels');
-      const reply = k('reply');
+      const reply = opt(`evidence.${ev.id}.reply`);
+      const rows = opt(`evidence.${ev.id}.rows`);
       return `
         <article class="email">
           <h3>${esc(k('subject'))}</h3>
@@ -546,7 +676,7 @@ function renderEvidenceBody(ev) {
             <dt>${esc(lb.date)}</dt><dd>${esc(k('date'))}</dd>
           </dl>
           ${k('body').map((p) => `<p>${esc(p)}</p>`).join('')}
-          <div class="attachment">
+          ${rows ? `<div class="attachment">
             <span class="label">📎 ${esc(lb.attachment)}</span>
             <div class="scroll">
               <table>
@@ -555,11 +685,12 @@ function renderEvidenceBody(ev) {
               </table>
             </div>
             <p class="strong">${esc(k('total'))}</p>
-          </div>
-          <section class="email-reply">
+          </div>` : ''}
+          ${opt(`evidence.${ev.id}.status`) ? `<p class="email-status">${esc(k('status'))}</p>` : ''}
+          ${reply ? `<section class="email-reply">
             <span class="label">${esc(lb.reply)} · ${esc(reply.from)} · ${esc(reply.date)}</span>
             ${reply.body.map((p) => `<p>${esc(p)}</p>`).join('')}
-          </section>
+          </section>` : ''}
         </article>`;
     }
     case 'social':
@@ -567,7 +698,7 @@ function renderEvidenceBody(ev) {
         <div class="story">
           <div class="story-bars"><i></i></div>
           <div class="story-head">
-            <span class="story-avatar" aria-hidden="true">L</span>
+            <span class="story-avatar" aria-hidden="true">${esc(String(k('username')).charAt(0).toUpperCase())}</span>
             <strong>${esc(k('username'))}</strong>
             <span>${esc(k('time'))}</span>
           </div>
@@ -614,8 +745,9 @@ function renderFloorPlan(ev, k) {
 }
 
 function openEvidence(id) {
-  const index = caseData.evidence.findIndex((e) => e.id === id);
-  const ev = caseData.evidence[index];
+  const list = visibleEvidence();
+  const index = list.findIndex((e) => e.id === id);
+  const ev = list[index];
   if (!ev) return;
   if (!state.opened.includes(id)) {
     state.opened.push(id);
@@ -626,11 +758,11 @@ function openEvidence(id) {
   viewer.className = 'viewer';
   viewer.setAttribute('role', 'dialog');
   viewer.setAttribute('aria-modal', 'true');
-  const prev = caseData.evidence[index - 1];
-  const next = caseData.evidence[index + 1];
+  const prev = list[index - 1];
+  const next = list[index + 1];
   viewer.innerHTML = `
     <header class="viewer-bar">
-      <span>${esc(t('evidence.number', { n: index + 1 }))} · ${esc(ct(`evidence.${id}.title`))}</span>
+      <span>${esc(t('evidence.number', { n: evidenceNumber(ev) }))} · ${esc(ct(`evidence.${id}.title`))}</span>
       <button class="icon-btn" data-viewer="close" aria-label="${esc(t('evidence.close'))}">✕</button>
     </header>
     <div class="viewer-body type-${ev.type}">${safeEvidenceBody(ev)}</div>
@@ -711,6 +843,7 @@ function renderReveal() {
           <div><dt>${esc(t('reveal.correct'))}</dt><dd>${esc(t('reveal.score', { correct, total }))}</dd></div>
           <div><dt>${esc(t('reveal.time'))}</dt><dd>${formatTime(elapsedMs())}</dd></div>
           <div><dt>${esc(t('reveal.hintsUsed'))}</dt><dd>${state.hintsUsed ? `${state.hintsUsed}/${caseData.hints.length}` : esc(t('reveal.noHints'))}</dd></div>
+          ${caseData.checkpoint ? `<div><dt>${esc(t('reveal.checkpointMisses'))}</dt><dd>${state.checkpointMisses}</dd></div>` : ''}
         </dl>
       </div>
       <ol class="answers">
@@ -738,13 +871,30 @@ function renderReveal() {
         <ul>${ct('solution.redHerrings').map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
       </div>
       <button class="btn primary big" data-action="share">${esc(t('reveal.share'))}</button>
-      <div class="next-case">
-        <span class="label">${esc(t('reveal.next'))} · ${esc(t('reveal.comingSoon'))}</span>
-        <strong>${esc(ct('next.title'))}</strong>
-        <p>${esc(ct('next.text'))}</p>
-      </div>
+      ${renderNextCase()}
       <button class="btn ghost" data-action="restart">${esc(t('reveal.playAgain'))}</button>
     </section>`;
+}
+
+function renderNextCase() {
+  const next = caseData.next && library.find((c) => c.id === caseData.next);
+  if (next) {
+    return `
+      <a class="next-case available" href="#${esc(next.id)}">
+        <span class="label">${esc(t('reveal.next'))} · ${esc(t('start.caseLabel', { number: next.data.number }))}</span>
+        <strong>${esc(next.ct('title'))}</strong>
+        <p>${esc(next.ct('tagline'))}</p>
+        <span class="btn primary">${esc(t('reveal.playNext'))} →</span>
+      </a>`;
+  }
+  const title = opt('next.title');
+  if (!title) return '';
+  return `
+    <div class="next-case">
+      <span class="label">${esc(t('reveal.next'))} · ${esc(t('reveal.comingSoon'))}</span>
+      <strong>${esc(title)}</strong>
+      <p>${esc(ct('next.text'))}</p>
+    </div>`;
 }
 
 async function shareResult() {
@@ -796,7 +946,8 @@ let showStart = true;
 
 function render() {
   stopTimer();
-  if (showStart) renderStart();
+  if (!CASE_ID) renderLibrary();
+  else if (showStart) renderStart();
   else if (state.phase === 'intro') renderIntro();
   else if (state.phase === 'play') renderPlay();
   else if (state.phase === 'done') renderReveal();
@@ -866,6 +1017,23 @@ app.addEventListener('change', (e) => {
 });
 
 app.addEventListener('submit', async (e) => {
+  if (e.target.matches('form[data-form="checkpoint"]')) {
+    e.preventDefault();
+    const choice = new FormData(e.target).get('checkpoint');
+    if (!choice) {
+      toast(t('checkpoint.pick'));
+      return;
+    }
+    if (choice === caseData.checkpoint.answer) {
+      update({ unlocked: 2 });
+      await dialog({ text: ct('checkpoint.unlockedText'), ok: t('checkpoint.continue'), cancel: false });
+      document.querySelector('.phase-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      update({ checkpointMisses: state.checkpointMisses + 1 });
+      toast(t('checkpoint.wrong'));
+    }
+    return;
+  }
   if (!e.target.matches('form[data-form="accuse"]')) return;
   e.preventDefault();
   const complete = caseData.questions.every((q) => state.draft[q.id]);
@@ -887,21 +1055,47 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- boot ----------
 
+async function loadLibrary() {
+  const index = await fetch('cases/index.json', { cache: 'no-cache' }).then((r) => r.json());
+  library = await Promise.all(
+    index.cases.map(async (id) => {
+      const [strings, data] = await Promise.all([
+        loadLocale(`cases/${id}/locales`, lang),
+        fetch(`cases/${id}/case.json`, { cache: 'no-cache' }).then((r) => r.json()),
+      ]);
+      return { id, data, ct: makeTranslator(strings) };
+    })
+  );
+}
+
+function selectCase(id) {
+  const entry = library.find((c) => c.id === id);
+  closeViewer();
+  if (!entry) {
+    CASE_ID = null;
+    document.title = t('app.name');
+  } else {
+    CASE_ID = id;
+    CASE_BASE = `cases/${id}`;
+    STORAGE_KEY = `case:${id}`;
+    ct = entry.ct;
+    caseData = entry.data;
+    state = loadState();
+    showStart = true;
+    document.title = `${ct('title')} · ${t('app.name')}`;
+  }
+  render();
+}
+
+window.addEventListener('hashchange', () => selectCase(decodeURIComponent(location.hash.slice(1))));
+
 async function boot() {
-  const lang = detectLang();
+  lang = detectLang();
   document.documentElement.lang = lang;
   try {
-    const [ui, caseStrings, data] = await Promise.all([
-      loadLocale('locales', lang),
-      loadLocale(`${CASE_BASE}/locales`, lang),
-      fetch(`${CASE_BASE}/case.json`, { cache: 'no-cache' }).then((r) => r.json()),
-    ]);
-    t = makeTranslator(ui);
-    ct = makeTranslator(caseStrings);
-    caseData = data;
-    document.title = `${ct('title')} · ${t('app.name')}`;
-    state = loadState();
-    render();
+    t = makeTranslator(await loadLocale('locales', lang));
+    await loadLibrary();
+    selectCase(decodeURIComponent(location.hash.slice(1)));
   } catch (err) {
     console.error(err);
     app.innerHTML = `<p class="error">Error: ${esc(err.message)}</p>`;

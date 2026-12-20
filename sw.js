@@ -1,6 +1,6 @@
 // Service worker: precaches the app shell and case files, serves them offline.
 // Bump CACHE_VERSION whenever any precached file changes.
-const CACHE_VERSION = 'v12';
+const CACHE_VERSION = 'v14';
 const CACHE = `case-files-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -13,8 +13,11 @@ const PRECACHE = [
   'locales/sl.json',
   'icons/icon.svg',
   'icons/icon-192.png',
+  'cases/index.json',
   'cases/last-toast/case.json',
   'cases/last-toast/locales/sl.json',
+  'cases/ski-lift/case.json',
+  'cases/ski-lift/locales/sl.json',
 ];
 
 self.addEventListener('install', (event) => {

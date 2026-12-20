@@ -32,7 +32,7 @@ function lookup(dict, key) {
 
 /** Build a translate function over a dictionary: t('a.b', { n: 1 }). */
 export function makeTranslator(dict) {
-  return (key, vars = {}) => {
+  const tr = (key, vars = {}) => {
     const value = lookup(dict, key);
     if (value === undefined) {
       console.warn(`Missing translation: ${key}`);
@@ -41,4 +41,6 @@ export function makeTranslator(dict) {
     if (typeof value !== 'string') return value;
     return value.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m));
   };
+  tr.has = (key) => lookup(dict, key) !== undefined;
+  return tr;
 }

@@ -642,3 +642,41 @@ p { margin: 0 0 0.75em; }
   scrollbar-color: #333 transparent;
 }
 .phone .thread-head { top: -1.8rem; padding-top: 1.8rem; }
+
+/* Case library */
+.library { max-width: 720px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+.library-title { font-family: var(--serif); text-align: center; color: var(--manila); margin: 0.5rem 0 0.3rem; }
+.case-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+.case-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.2rem; border-radius: var(--radius); background: var(--paper); color: var(--paper-ink); text-decoration: none; border-left: 6px solid var(--manila-dark); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); transition: transform 0.15s; }
+.case-card:hover, .case-card:focus-visible { transform: translateY(-2px); }
+.case-card strong { font: 700 1.35rem var(--serif); }
+.case-card .case-num { font: 700 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: #7a6a52; }
+.case-card .tagline { color: #5b5046; }
+.case-meta { display: flex; gap: 1rem; align-items: center; font-size: 0.85rem; color: #5b5046; }
+.case-meta .dot { background: #c9bda8; }
+.case-meta .dot.on { background: var(--red); }
+.case-status { align-self: flex-start; font: 700 0.75rem var(--mono); text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 4px; background: #e6dcc8; }
+.status-done .case-status { background: var(--green); color: #fff; }
+.status-progress .case-status { background: var(--amber); color: #2a2420; }
+.back-library { display: block; width: fit-content; margin: 1rem auto 0; text-decoration: none; }
+
+/* Checkpoint between evidence phases */
+.checkpoint { margin: 1.5rem 0; padding: 1.1rem; border-radius: var(--radius); border: 2px dashed var(--amber); background: rgba(211, 154, 44, 0.08); }
+.checkpoint .label { color: var(--amber); }
+.checkpoint fieldset { border: 0; padding: 0; margin: 0.8rem 0; }
+.checkpoint legend { font-weight: 700; margin-bottom: 0.5rem; }
+.checkpoint.solved { border-style: solid; border-color: var(--green); background: rgba(79, 138, 91, 0.1); }
+.checkpoint.solved .label { color: var(--green); }
+.phase-title { margin-top: 1.5rem; color: var(--manila); }
+
+/* Generic table evidence */
+.table-doc table { width: 100%; border-collapse: collapse; font: 0.85rem var(--mono); }
+.table-doc th { text-align: left; font-size: 0.7rem; text-transform: uppercase; border-bottom: 1px solid #999; padding: 0.3rem 0.4rem; }
+.table-doc td { padding: 0.4rem; border-bottom: 1px dotted #bbb; vertical-align: top; }
+.table-doc .scroll { overflow-x: auto; }
+.table-doc .media { margin: 0 0 1rem; }
+.table-notes { margin: 1rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
+.email-status { display: inline-block; font: 700 0.8rem var(--mono); color: var(--red); border: 1px solid var(--red); padding: 0.2rem 0.5rem; border-radius: 4px; }
+
+.next-case.available { display: block; text-decoration: none; color: inherit; border-style: solid; }
+.next-case.available .btn { margin-top: 0.8rem; display: inline-block; }

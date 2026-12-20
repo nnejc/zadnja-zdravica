@@ -61,13 +61,14 @@
     "hint": "Namig {n}",
     "reveal": "Odpri namig {n}",
     "locked": "Najprej odpri prejšnji namig.",
-    "confirm": "Odpreš namig {n}? To se bo videlo pri oceni."
+    "confirm": "Odpreš namig {n}? To se bo videlo pri oceni.",
+    "phaseLocked": "Namig {n} se odpre v drugi mapi dokazov."
   },
   "accuse": {
     "title": "Obtožba",
-    "lead": "Odgovori na vsa tri vprašanja. Odgovore oddaš skupaj in jih ni mogoče popraviti.",
+    "lead": "Odgovori na vsa vprašanja. Odgovore oddaš skupaj in jih ni mogoče popraviti.",
     "submit": "Oddaj obtožbo",
-    "incomplete": "Odgovori na vsa tri vprašanja.",
+    "incomplete": "Odgovori na vsa vprašanja.",
     "confirm": "Oddaš obtožbo? Odgovorov ne boš mogel popraviti."
   },
   "reveal": {
@@ -91,10 +92,27 @@
       "master": "Mojster detektiv",
       "good": "Dober detektiv",
       "unsolved": "Primer ostaja nerešen"
-    }
+    },
+    "checkpointMisses": "Zavrnjena vmesna poročila",
+    "playNext": "Igraj"
   },
   "update": {
     "ready": "Na voljo je nova različica.",
     "reload": "Osveži"
+  },
+  "library": {
+    "title": "Detektivski spisi",
+    "lead": "Izberi primer. Napredek se shrani v tem brskalniku.",
+    "all": "Vsi primeri",
+    "new": "Nov primer",
+    "inProgress": "V teku"
+  },
+  "checkpoint": {
+    "submit": "Oddaj vmesno poročilo",
+    "wrong": "Tožilstvo poročila ne sprejme. Preglej dokaze še enkrat.",
+    "pick": "Izberi odgovor.",
+    "misses": "Zavrnjena poročila: {n}",
+    "continue": "Odpri drugo mapo",
+    "accuseLocked": "Obtožbo lahko oddaš, ko v mapi dokazov oddaš pravilno vmesno poročilo."
   }
 }

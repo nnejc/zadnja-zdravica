@@ -1,0 +1,363 @@
+{
+  "id": "ski-lift",
+  "number": 2,
+  "difficulty": 4,
+  "estimatedMinutes": 50,
+  "free": true,
+  "victim": {
+    "id": "gregor",
+    "portrait": "images/portrait-gregor.webp"
+  },
+  "suspects": [
+    {
+      "id": "matej",
+      "portrait": "images/portrait-matej.webp"
+    },
+    {
+      "id": "tjasa",
+      "portrait": "images/portrait-tjasa.webp"
+    },
+    {
+      "id": "bojan",
+      "portrait": "images/portrait-bojan.webp"
+    },
+    {
+      "id": "ana",
+      "portrait": "images/portrait-ana.webp"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "police-report",
+      "type": "document"
+    },
+    {
+      "id": "resort-map",
+      "type": "floorplan",
+      "viewBox": "0 0 400 320",
+      "rooms": [
+        {
+          "id": "hut",
+          "x": 250,
+          "y": 12,
+          "w": 130,
+          "h": 50,
+          "kind": "room"
+        },
+        {
+          "id": "top",
+          "x": 110,
+          "y": 12,
+          "w": 120,
+          "h": 50,
+          "kind": "room",
+          "highlight": true
+        },
+        {
+          "id": "summit",
+          "x": 10,
+          "y": 12,
+          "w": 90,
+          "h": 50,
+          "kind": "outside"
+        },
+        {
+          "id": "slopes12",
+          "x": 10,
+          "y": 72,
+          "w": 90,
+          "h": 160,
+          "kind": "area"
+        },
+        {
+          "id": "lift",
+          "x": 110,
+          "y": 72,
+          "w": 60,
+          "h": 160,
+          "kind": "area"
+        },
+        {
+          "id": "road",
+          "x": 180,
+          "y": 72,
+          "w": 110,
+          "h": 160,
+          "kind": "area"
+        },
+        {
+          "id": "slopes34",
+          "x": 300,
+          "y": 72,
+          "w": 90,
+          "h": 160,
+          "kind": "area"
+        },
+        {
+          "id": "garage",
+          "x": 10,
+          "y": 242,
+          "w": 90,
+          "h": 36,
+          "kind": "room"
+        },
+        {
+          "id": "valley",
+          "x": 110,
+          "y": 242,
+          "w": 100,
+          "h": 36,
+          "kind": "room"
+        },
+        {
+          "id": "parking",
+          "x": 220,
+          "y": 242,
+          "w": 110,
+          "h": 68,
+          "kind": "room",
+          "cam": true
+        },
+        {
+          "id": "shelter",
+          "x": 340,
+          "y": 262,
+          "w": 50,
+          "h": 10,
+          "kind": "marker"
+        },
+        {
+          "id": "village",
+          "x": 110,
+          "y": 286,
+          "w": 100,
+          "h": 24,
+          "kind": "outside"
+        }
+      ],
+      "doors": []
+    },
+    {
+      "id": "top-station-photo",
+      "type": "image",
+      "src": "images/top-station.webp"
+    },
+    {
+      "id": "engine-room-photo",
+      "type": "image",
+      "src": "images/engine-room.webp"
+    },
+    {
+      "id": "call-112",
+      "type": "audio",
+      "src": "images/call-112.mp3"
+    },
+    {
+      "id": "statements",
+      "type": "statements"
+    },
+    {
+      "id": "lock-sheet",
+      "type": "document"
+    },
+    {
+      "id": "access-log",
+      "type": "table"
+    },
+    {
+      "id": "autopsy",
+      "type": "document"
+    },
+    {
+      "id": "gregor-phone",
+      "type": "phones"
+    },
+    {
+      "id": "gregor-calls",
+      "type": "calllog"
+    },
+    {
+      "id": "ana-story",
+      "type": "social",
+      "src": "images/ana-story.webp"
+    },
+    {
+      "id": "investor-email",
+      "type": "email"
+    },
+    {
+      "id": "parking-cam1",
+      "type": "image",
+      "src": "images/parking-cam1.webp",
+      "variant": "cctv-color"
+    },
+    {
+      "id": "glove-photo",
+      "type": "image",
+      "src": "images/glove.webp"
+    },
+    {
+      "id": "key-register",
+      "type": "table",
+      "phase": 2
+    },
+    {
+      "id": "snowcat-gps",
+      "type": "table",
+      "phase": 2
+    },
+    {
+      "id": "snowmobile-gps",
+      "type": "table",
+      "phase": 2
+    },
+    {
+      "id": "dashcam",
+      "type": "video",
+      "phase": 2,
+      "src": "images/dashcam.mp4",
+      "poster": "images/dashcam.webp"
+    },
+    {
+      "id": "parking-cam2",
+      "type": "table",
+      "phase": 2,
+      "src": "images/parking-cam2.webp",
+      "variant": "cctv-color"
+    },
+    {
+      "id": "vehicles",
+      "type": "table",
+      "phase": 2
+    },
+    {
+      "id": "statements-2",
+      "type": "statements",
+      "phase": 2
+    },
+    {
+      "id": "phones-2",
+      "type": "phones",
+      "phase": 2
+    },
+    {
+      "id": "laptop-draft",
+      "type": "email",
+      "phase": 2
+    },
+    {
+      "id": "service-book",
+      "type": "table",
+      "phase": 2
+    },
+    {
+      "id": "invoice",
+      "type": "table",
+      "phase": 2
+    },
+    {
+      "id": "jacket-photo",
+      "type": "image",
+      "phase": 2,
+      "src": "images/jacket.webp"
+    },
+    {
+      "id": "lab-report",
+      "type": "document",
+      "phase": 2
+    },
+    {
+      "id": "lawyer-letter",
+      "type": "document",
+      "phase": 2
+    }
+  ],
+  "checkpoint": {
+    "id": "what-happened",
+    "options": [
+      "accident",
+      "locked-in",
+      "murder",
+      "morning"
+    ],
+    "answer": "murder"
+  },
+  "questions": [
+    {
+      "id": "who",
+      "options": [
+        "matej",
+        "tjasa",
+        "bojan",
+        "ana"
+      ],
+      "answer": "bojan"
+    },
+    {
+      "id": "how",
+      "options": [
+        "snowcat",
+        "snowmobile",
+        "skitour",
+        "lift"
+      ],
+      "answer": "snowmobile"
+    },
+    {
+      "id": "why",
+      "options": [
+        "land",
+        "debt",
+        "inspection",
+        "wages"
+      ],
+      "answer": "inspection"
+    },
+    {
+      "id": "card",
+      "options": [
+        "returned",
+        "stolen",
+        "broken",
+        "lent"
+      ],
+      "answer": "returned"
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-1",
+      "phase": 1
+    },
+    {
+      "id": "hint-2",
+      "phase": 1
+    },
+    {
+      "id": "hint-3",
+      "phase": 2
+    },
+    {
+      "id": "hint-4",
+      "phase": 2
+    },
+    {
+      "id": "hint-5",
+      "phase": 2
+    }
+  ],
+  "ratings": [
+    {
+      "min": 4,
+      "id": "master"
+    },
+    {
+      "min": 3,
+      "id": "good"
+    },
+    {
+      "min": 0,
+      "id": "unsolved"
+    }
+  ]
+}
