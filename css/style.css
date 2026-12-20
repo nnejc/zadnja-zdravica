@@ -614,3 +614,19 @@ p { margin: 0 0 0.75em; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Phone inbox: list of conversations, tap to open one. */
+.inbox { list-style: none; margin: 0; padding: 0; }
+.inbox li + li { border-top: 1px solid #1f1f24; }
+.inbox button { display: flex; gap: 0.75rem; align-items: center; width: 100%; padding: 0.75rem 0.3rem; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; border-radius: 12px; font: inherit; }
+.inbox button:hover, .inbox button:focus-visible { background: #17171b; }
+.avatar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3a3a44; color: #eee; font: 700 1.05rem var(--sans); }
+.avatar.small { width: 30px; height: 30px; font-size: 0.85rem; }
+.inbox-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.inbox-top { display: flex; justify-content: space-between; gap: 0.5rem; font-family: var(--sans); }
+.inbox-top strong { color: #eee; font-size: 0.95rem; }
+.inbox-top time { color: #888; font-size: 0.78rem; }
+.inbox-preview { color: #999; font: 0.85rem var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.thread { border-bottom: 0; padding-top: 0; }
+.thread-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0 0.7rem; margin-bottom: 0.6rem; background: #0b0b0d; border-bottom: 1px solid #222; font-family: var(--sans); color: #eee; }
+.thread-back { background: none; border: 0; color: #4f8ff7; font: 600 0.95rem var(--sans); cursor: pointer; padding: 0.2rem 0.3rem 0.2rem 0; }

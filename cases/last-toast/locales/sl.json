@@ -377,7 +377,10 @@
             }
           ]
         }
-      ]
+      ],
+      "you": "Ti",
+      "back": "Nazaj",
+      "messagesApp": "Sporočila"
     },
     "witness-statements": {
       "title": "Izjave prič",

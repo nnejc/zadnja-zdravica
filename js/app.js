@@ -423,19 +423,52 @@ function renderEvidenceBody(ev) {
         </article>`;
     case 'phones': {
       const phones = k('phones');
-      const thread = (th) => `
-        <section class="thread">
-          <h4>${esc(th.contact)}</h4>
-          ${th.messages
-            .map(
-              (m) => `
+      const initial = (name) => esc(String(name).replace(/[^\p{L}\p{N}]/gu, '').charAt(0).toUpperCase() || '#');
+      const bubbles = (th) =>
+        th.messages
+          .map(
+            (m) => `
             <div class="bubble ${m.from === 'me' ? 'me' : 'them'}">
               <p>${esc(m.text)}</p>
               <span class="bubble-meta">${esc(m.time)}${m.status ? ` · ${esc(m.status)}` : ''}</span>
             </div>`
-            )
-            .join('')}
-        </section>`;
+          )
+          .join('');
+      // Inbox first, like a real phone: newest conversation on top.
+      const inbox = (ph, pi) => {
+        const rows = ph.threads
+          .map((th, ti) => ({ th, ti, last: th.messages[th.messages.length - 1] }))
+          .sort((a, b) => b.last.time.localeCompare(a.last.time));
+        return `
+          <ul class="inbox" data-inbox>
+            ${rows
+              .map(
+                ({ th, ti, last }) => `
+              <li><button type="button" data-viewer="thread" data-phone-i="${pi}" data-thread="${ti}">
+                <span class="avatar">${initial(th.contact)}</span>
+                <span class="inbox-main">
+                  <span class="inbox-top"><strong>${esc(th.contact)}</strong><time>${esc(last.time)}</time></span>
+                  <span class="inbox-preview">${last.from === 'me' ? esc(k('you')) + ': ' : ''}${esc(last.text)}</span>
+                </span>
+              </button></li>`
+              )
+              .join('')}
+          </ul>`;
+      };
+      const threads = (ph, pi) =>
+        ph.threads
+          .map(
+            (th, ti) => `
+          <section class="thread" data-thread-view="${ti}" hidden>
+            <header class="thread-head">
+              <button type="button" class="thread-back" data-viewer="inbox" data-phone-i="${pi}" aria-label="${esc(k('back'))}">‹ ${esc(k('back'))}</button>
+              <span class="avatar small">${initial(th.contact)}</span>
+              <strong>${esc(th.contact)}</strong>
+            </header>
+            ${bubbles(th)}
+          </section>`
+          )
+          .join('');
       return `
         <div class="phone-picker" role="tablist" aria-label="${esc(k('pick'))}">
           ${phones
@@ -450,8 +483,9 @@ function renderEvidenceBody(ev) {
             (ph, i) => `
           <div class="phone skin-${ph.skin}" data-phone="${i}" ${i ? 'hidden' : ''}>
             <div class="phone-notch"></div>
-            <h4 class="phone-title">📱 ${esc(ph.owner)}</h4>
-            ${ph.threads.map(thread).join('')}
+            <h4 class="phone-title" data-phone-title>📱 ${esc(ph.owner)} · ${esc(k('messagesApp'))}</h4>
+            ${inbox(ph, i)}
+            ${threads(ph, i)}
           </div>`
           )
           .join('')}`;
@@ -614,7 +648,22 @@ function openEvidence(id) {
         b.classList.toggle('on', on);
         b.setAttribute('aria-selected', on);
       });
-      viewer.querySelectorAll('[data-phone]').forEach((ph) => (ph.hidden = ph.dataset.phone !== i));
+      viewer.querySelectorAll('[data-phone]').forEach((ph) => {
+        ph.hidden = ph.dataset.phone !== i;
+        showInbox(ph);
+      });
+      return;
+    }
+    if (btn.dataset.viewer === 'thread' || btn.dataset.viewer === 'inbox') {
+      const ph = viewer.querySelector(`[data-phone="${btn.dataset.phoneI}"]`);
+      if (btn.dataset.viewer === 'inbox') showInbox(ph);
+      else {
+        ph.querySelector('[data-inbox]').hidden = true;
+        ph.querySelector('[data-phone-title]').hidden = true;
+        ph.querySelectorAll('[data-thread-view]').forEach((th) => (th.hidden = th.dataset.threadView !== btn.dataset.thread));
+        ph.querySelector('.thread-back').focus();
+      }
+      viewer.querySelector('.viewer-body').scrollTop = 0;
       return;
     }
     if (btn.dataset.viewer === 'close') {
@@ -626,6 +675,12 @@ function openEvidence(id) {
   document.body.classList.add('no-scroll');
   wireFallbacks(viewer);
   viewer.querySelector('[data-viewer="close"]').focus();
+}
+
+function showInbox(ph) {
+  ph.querySelector('[data-inbox]').hidden = false;
+  ph.querySelector('[data-phone-title]').hidden = false;
+  ph.querySelectorAll('[data-thread-view]').forEach((th) => (th.hidden = true));
 }
 
 function closeViewer() {
