@@ -334,6 +334,17 @@ function renderPlay() {
 
 // ---------- evidence viewer ----------
 
+// Never leave the viewer blank: if content and code are out of sync, ask for a reload.
+function safeEvidenceBody(ev) {
+  try {
+    return renderEvidenceBody(ev);
+  } catch (err) {
+    console.error('Evidence render failed', ev.id, err);
+    return `<div class="empty-state"><p>${esc(t('evidence.loadError'))}</p>
+      <button class="btn primary" type="button" onclick="location.reload()">${esc(t('evidence.reload'))}</button></div>`;
+  }
+}
+
 function renderEvidenceBody(ev) {
   const k = (key) => ct(`evidence.${ev.id}.${key}`);
   switch (ev.type) {
@@ -588,7 +599,7 @@ function openEvidence(id) {
       <span>${esc(t('evidence.number', { n: index + 1 }))} · ${esc(ct(`evidence.${id}.title`))}</span>
       <button class="icon-btn" data-viewer="close" aria-label="${esc(t('evidence.close'))}">✕</button>
     </header>
-    <div class="viewer-body type-${ev.type}">${renderEvidenceBody(ev)}</div>
+    <div class="viewer-body type-${ev.type}">${safeEvidenceBody(ev)}</div>
     <footer class="viewer-nav">
       <button class="btn ghost" data-viewer="go" data-id="${prev ? prev.id : ''}" ${prev ? '' : 'disabled'}>← ${esc(t('evidence.prev'))}</button>
       <button class="btn ghost" data-viewer="go" data-id="${next ? next.id : ''}" ${next ? '' : 'disabled'}>${esc(t('evidence.next'))} →</button>
@@ -828,7 +839,7 @@ async function boot() {
     const [ui, caseStrings, data] = await Promise.all([
       loadLocale('locales', lang),
       loadLocale(`${CASE_BASE}/locales`, lang),
-      fetch(`${CASE_BASE}/case.json`).then((r) => r.json()),
+      fetch(`${CASE_BASE}/case.json`, { cache: 'no-cache' }).then((r) => r.json()),
     ]);
     t = makeTranslator(ui);
     ct = makeTranslator(caseStrings);

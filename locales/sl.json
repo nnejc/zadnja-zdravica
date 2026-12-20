@@ -38,7 +38,9 @@
     "page": "Stran 1/1",
     "findings": "Ugotovitve",
     "signed": "Podpis",
-    "read": "Prebrano"
+    "read": "Prebrano",
+    "loadError": "Tega dokaza ni bilo mogoče odpreti. Igra se je verjetno ravno posodobila.",
+    "reload": "Osveži stran"
   },
   "notebook": {
     "title": "Beležka detektiva",
