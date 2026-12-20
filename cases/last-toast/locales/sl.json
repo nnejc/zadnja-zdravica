@@ -5,7 +5,7 @@
     "Petek, 19. december. IT podjetje Delta Tech ima novoletno zabavo v hotelski dvorani.",
     "Ob 22:30 najdejo direktorja Marka Vidmarja (54) mrtvega v malem salonu ob dvorani, kamor se je umaknil telefonirat.",
     "Marko je bil hudo alergičen na lešnike, zato je injektor z adrenalinom (EpiPen) vedno nosil v notranjem žepu suknjiča.",
-    "Imaš 4 osumljence in 12 dokazov. Ugotovi kdo, kako in zakaj."
+    "Imaš 4 osumljence in 15 dokazov. Ugotovi kdo, kako in zakaj."
   ],
   "victim": {
     "name": "Marko Vidmar",
@@ -631,6 +631,27 @@
       "text": "Ko ti šef reče ne za povišico 🙃🚬",
       "alt": "Selfie Luke v novoletnem puloverju pred steklenimi vrati hotela. Za njim se skozi steklo vidi recepcija z receptorjem za pultom. Zunaj je mrak.",
       "caption": "Zgodba, objavljena ob 22:05. Luka stoji zunaj pred glavnim vhodom hotela."
+    },
+    "buffet-photo": {
+      "title": "Bife v dvorani",
+      "short": "Fotografirano ob 22:40",
+      "timestamp": "19. 12. ob 22:40",
+      "alt": "Fotka bifeja na zabavi: na pol pojedene sladice, velika lešnikova torta z napisom “Lešnikova torta”, kanapeji in novoletni okraski.",
+      "caption": "Na bifeju je bila ves večer lešnikova torta. Kdo je jedel kaj, ni znano."
+    },
+    "earring-photo": {
+      "title": "Najden uhan",
+      "short": "Hodnik pred salonom",
+      "timestamp": "Oznaka 7 · 23:15",
+      "alt": "Forenzična fotka: en zelen viseč uhan leži na preprogi na hodniku ob podboju vrat, zraven rumena oznaka s številko 7 in ravnilo.",
+      "caption": "Zelen uhan, najden na hodniku tik pred vrati salona. Lastnica še ni ugotovljena."
+    },
+    "parking-cctv": {
+      "title": "Kamera na parkirišču",
+      "short": "CAM 07, 22:16",
+      "timestamp": "PET 19-12 22:16:40 · CAM 07",
+      "alt": "Barvni posnetek nadzorne kamere na parkirišču hotela ponoči: temen avto z vklopljenimi lučmi pelje proti zapornici. Registrske tablice se ne da prebrati.",
+      "caption": "Ob 22:16 temen avto zapusti parkirišče hotela. Registrske tablice se ne vidi."
     }
   },
   "questions": {
@@ -720,6 +741,13 @@
       "Pravi, da je ves čas sedel za mizo, njegov stol pa je bil prazen od 22:04 do 22:09 (dokaz 7).",
       "Moški na kameri v garderobi nosi metuljček, tega pa na zabavi nosi samo Andrej (dokaza 5 in 6).",
       "Pravi, da Marka po fotki ni več videl, ob 22:05 pa je Marka v salonu obiskal moški, ki je prišel “nazdravit” (dokaz 10). Luka je bil takrat zunaj (dokaza 3 in 12), zato je to lahko bil samo Andrej."
+    ],
+    "redHerringsTitle": "Lažne sledi",
+    "redHerrings": [
+      "Lešnikova torta na bifeju: Marko je ni jedel. Liker je bil v viskiju (dokaz 1).",
+      "Zelen uhan je Petrin. Izgubila ga je ob 22:30, ko je našla Marka in v paniki tekla po pomoč.",
+      "Avto na parkirišču je odpeljal hotelski gost, ki sploh ni bil na zabavi.",
+      "Luka in Petra sta bila na Marka jezna, ampak imata alibi: Luka je bil zunaj, Petra na odru."
     ]
   },
   "next": {

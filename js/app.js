@@ -668,6 +668,8 @@ function renderReveal() {
         </ol>
         <h3>${esc(ct('solution.contradictionsTitle'))}</h3>
         <ol>${ct('solution.contradictions').map((c) => `<li>${esc(c)}</li>`).join('')}</ol>
+        <h3>${esc(ct('solution.redHerringsTitle'))}</h3>
+        <ul>${ct('solution.redHerrings').map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
       </div>
       <button class="btn primary big" data-action="share">${esc(t('reveal.share'))}</button>
       <div class="next-case">

@@ -192,6 +192,21 @@
       "id": "luka-instagram",
       "type": "social",
       "src": "images/luka-story.webp"
+    },
+    {
+      "id": "buffet-photo",
+      "type": "image",
+      "src": "images/buffet.webp"
+    },
+    {
+      "id": "earring-photo",
+      "type": "image",
+      "src": "images/earring.webp"
+    },
+    {
+      "id": "parking-cctv",
+      "type": "image",
+      "src": "images/parking-cctv.webp"
     }
   ],
   "questions": [
