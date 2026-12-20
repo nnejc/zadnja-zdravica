@@ -5,7 +5,7 @@
     "Petek, 19. december. IT podjetje Delta Tech ima novoletno zabavo v hotelski dvorani.",
     "Ob 22:30 najdejo direktorja Marka Vidmarja (54) mrtvega v malem salonu ob dvorani, kamor se je umaknil telefonirat.",
     "Marko je bil hudo alergičen na lešnike, zato je injektor z adrenalinom (EpiPen) vedno nosil v notranjem žepu suknjiča.",
-    "Imaš 4 osumljence in 7 dokazov. Ugotovi kdo, kako in zakaj."
+    "Imaš 4 osumljence in 12 dokazov. Ugotovi kdo, kako in zakaj."
   ],
   "victim": {
     "name": "Marko Vidmar",
@@ -36,7 +36,7 @@
       "name": "Andrej",
       "age": 47,
       "role": "Finančni direktor",
-      "why": "Na videz miren in prijazen. Pravi, da nič ne ve."
+      "why": "Na videz miren in prijazen. Pravi, da nič ne ve. Kot finančni direktor odobri vsa nakazila podjetja."
     }
   },
   "evidence": {
@@ -47,17 +47,33 @@
       "caseNo": "Zadeva št. 2612-19/KP",
       "date": "19. 12., 23:40",
       "fields": [
-        ["Žrtev", "Marko Vidmar, 54 let, direktor Delta Tech"],
-        ["Kraj", "Mali salon ob hotelski dvorani"],
-        ["Najdba", "22:30, truplo je našla Petra (vodja prodaje)"],
-        ["Ocenjen čas smrti", "okoli 22:10"],
-        ["Vzrok smrti", "anafilaktični (alergijski) šok"]
+        [
+          "Žrtev",
+          "Marko Vidmar, 54 let, direktor Delta Tech"
+        ],
+        [
+          "Kraj",
+          "Mali salon ob hotelski dvorani"
+        ],
+        [
+          "Najdba",
+          "22:30, truplo je našla Petra (vodja prodaje)"
+        ],
+        [
+          "Ocenjen čas smrti",
+          "okoli 22:10"
+        ],
+        [
+          "Vzrok smrti",
+          "anafilaktični (alergijski) šok"
+        ]
       ],
       "findings": [
         "Kozarec viskija na mizici v salonu: v viskiju so sledovi lešnikovega likerja.",
         "Žrtev je bila po zdravstveni kartoteki hudo alergična na lešnike.",
         "Suknjič žrtve (siv, karirast) je visel v garderobi. EpiPen manjka iz notranjega žepa.",
         "V koritu za rože pred salonom je prazen štamperl. Obrisan je, brez prstnih odtisov.",
+        "Telefon žrtve je ležal na mizici v salonu. Zadnji odhodni klic: 22:05.",
         "Na truplu ni znakov nasilja."
       ],
       "signature": "Kriminalist dežurne službe"
@@ -68,12 +84,37 @@
       "venue": "Hotel · Banketna dvorana · Šank 1",
       "event": "Delta Tech – novoletna zabava",
       "date": "19. 12.",
-      "columns": ["Ura", "Naročil", "Artikel", "Postrežba"],
+      "columns": [
+        "Ura",
+        "Naročil",
+        "Artikel",
+        "Postrežba"
+      ],
       "lines": [
-        { "time": "21:52", "who": "Sara", "item": "Viski (za g. Vidmarja)", "service": "prevzela na šanku" },
-        { "time": "21:58", "who": "Petra", "item": "Gin tonic", "service": "prevzela na šanku" },
-        { "time": "22:03", "who": "Andrej", "item": "Lešnikov liker (štamperl)", "service": "natakar, miza vodstva" },
-        { "time": "22:12", "who": "Andrej", "item": "Kava", "service": "natakar, miza vodstva" }
+        {
+          "time": "21:52",
+          "who": "Sara",
+          "item": "Viski (za g. Vidmarja)",
+          "service": "prevzela na šanku"
+        },
+        {
+          "time": "21:58",
+          "who": "Petra",
+          "item": "Gin tonic",
+          "service": "prevzela na šanku"
+        },
+        {
+          "time": "22:03",
+          "who": "Andrej",
+          "item": "Lešnikov liker (štamperl)",
+          "service": "natakar, miza vodstva"
+        },
+        {
+          "time": "22:12",
+          "who": "Andrej",
+          "item": "Kava",
+          "service": "natakar, miza vodstva"
+        }
       ],
       "footer": "Izpis za obdobje 21:50–22:15 · natisnjeno 23:05"
     },
@@ -99,14 +140,59 @@
         {
           "contact": "Andrej",
           "messages": [
-            { "from": "me", "time": "21:20", "text": "Po zabavi morava govoriti. Videl sem nakazila na avstrijski račun. V ponedeljek pride revizor.", "status": "Prebrano 21:21" }
+            {
+              "from": "me",
+              "time": "21:20",
+              "text": "Po zabavi morava govoriti. Videl sem nakazila na avstrijski račun. V ponedeljek pride revizor.",
+              "status": "Prebrano 21:21"
+            }
+          ]
+        },
+        {
+          "contact": "Petra",
+          "messages": [
+            {
+              "from": "me",
+              "time": "21:12",
+              "text": "V ponedeljek ob 9h pri meni. Gre za vodenje prodaje.",
+              "status": "Prebrano 21:13"
+            },
+            {
+              "from": "them",
+              "time": "21:15",
+              "text": "Če me misliš zamenjati, mi to povej v obraz. Ne prek SMS-a."
+            }
+          ]
+        },
+        {
+          "contact": "Luka",
+          "messages": [
+            {
+              "from": "them",
+              "time": "21:43",
+              "text": "Res ste mislili resno? Po petih letih?"
+            },
+            {
+              "from": "them",
+              "time": "21:44",
+              "text": "Tega vam ne bom pozabil."
+            }
           ]
         },
         {
           "contact": "Sara",
           "messages": [
-            { "from": "them", "time": "21:49", "text": "Vam prinesem kaj v salon?" },
-            { "from": "me", "time": "21:50", "text": "Viski, prosim. Hvala, Sara.", "status": "Prebrano 21:50" }
+            {
+              "from": "them",
+              "time": "21:49",
+              "text": "Vam prinesem kaj v salon?"
+            },
+            {
+              "from": "me",
+              "time": "21:50",
+              "text": "Viski, prosim. Hvala, Sara.",
+              "status": "Prebrano 21:50"
+            }
           ]
         }
       ]
@@ -116,11 +202,41 @@
       "short": "Zapisnik zaslišanj",
       "header": "Zapisnik izjav · 19. 12., od 22:50 naprej",
       "entries": [
-        { "name": "Luka", "role": "razvijalec", "text": "Po prepiru z Markom sem bil od 21:45 do 22:20 zunaj na cigareti. Noter sem prišel šele, ko je bilo že mrzlo." },
-        { "name": "Receptor", "role": "hotelska recepcija", "text": "Fant v novoletnem puloverju je od približno 21:45 do 22:20 stal pred vhodom. Ves čas sem ga videl skozi steklena vrata." },
-        { "name": "Petra", "role": "vodja prodaje", "text": "Od 22:00 do 22:15 sem pela karaoke, to so vsi videli. Ob 22:30 sem šla Marka iskat v salon in ga našla na tleh." },
-        { "name": "Sara", "role": "asistentka direktorja", "text": "Ob 21:55 sem Marku odnesla viski v salon. Bil je živ in je telefoniral. Potem sem se vrnila za mizo vodstva." },
-        { "name": "Andrej", "role": "finančni direktor", "text": "Po skupinski fotki Marka nisem več videl. Ves čas sem sedel za mizo in pil samo kavo. O reviziji ne vem nič." }
+        {
+          "name": "Luka",
+          "role": "razvijalec",
+          "text": "Po prepiru z Markom sem bil od 21:45 do 22:20 zunaj na cigareti. Noter sem prišel šele, ko je bilo že mrzlo."
+        },
+        {
+          "name": "Receptor",
+          "role": "hotelska recepcija",
+          "text": "Fant v novoletnem puloverju je od približno 21:45 do 22:20 stal pred vhodom. Ves čas sem ga videl skozi steklena vrata."
+        },
+        {
+          "name": "Petra",
+          "role": "vodja prodaje",
+          "text": "Od 22:00 do 22:15 sem pela karaoke, to so vsi videli. Ob 22:30 sem šla Marka iskat v salon in ga našla na tleh."
+        },
+        {
+          "name": "Sara",
+          "role": "asistentka direktorja",
+          "text": "Ob 21:55 sem Marku odnesla viski v salon. Bil je živ in je telefoniral. Potem sem se vrnila za mizo vodstva."
+        },
+        {
+          "name": "Andrej",
+          "role": "finančni direktor",
+          "text": "Po skupinski fotki Marka nisem več videl. Ves čas sem sedel za mizo in pil samo kavo. O reviziji ne vem nič."
+        },
+        {
+          "name": "Natakar",
+          "role": "strežba, miza vodstva",
+          "text": "Ob 22:03 sem g. Kosu prinesel lešnikov liker v štamperlu, ob 22:12 pa kavo. Ko sem prinesel kavo, je sedel za mizo. Kje je bil vmes, ne vem."
+        },
+        {
+          "name": "Garderoberka",
+          "role": "hotelska garderoba",
+          "text": "Od 21:40 do 21:55 sem pomagala na šanku, ker je bila gneča. Garderoba je bila takrat brez nadzora, snemala je samo kamera."
+        }
       ]
     },
     "karaoke-video": {
@@ -129,6 +245,210 @@
       "timestamp": "22:01–22:14",
       "alt": "Video s telefona: Petra v zeleni obleki poje na odru. V ozadju je okrogla miza vodstva s kozarci.",
       "caption": "Petra poje karaoke. V ozadju se vidi miza vodstva: Andrejev stol je prazen od 22:04 do 22:09, Sara ves čas sedi za isto mizo."
+    },
+    "floor-plan": {
+      "title": "Tloris hotela",
+      "short": "Dvorana, hodnik, garderoba, salon",
+      "header": "Hotel · pritličje · shema (ni v merilu)",
+      "rooms": {
+        "hall": "Banketna dvorana",
+        "stage": "Oder (karaoke)",
+        "mgmt": "Miza vodstva",
+        "bar": "Šank",
+        "cloakroom": "Garderoba\n(CAM 03)",
+        "corridor": "Hodnik",
+        "planter": "Korito",
+        "salon": "Mali salon",
+        "lobby": "Avla in recepcija",
+        "entrance": "Vhod",
+        "outside": "Zunaj: kadilci"
+      },
+      "notes": [
+        "Do malega salona se pride samo po hodniku, mimo garderobe.",
+        "Korito za rože stoji na hodniku tik pred vrati salona.",
+        "Kamera CAM 03 snema samo garderobo, hodnika ne.",
+        "Z recepcije se skozi steklena vrata vidi prostor za kadilce."
+      ]
+    },
+    "call-log": {
+      "title": "Seznam klicev",
+      "short": "Markov telefon, 19. 12.",
+      "owner": "Marko · Nedavni klici",
+      "directions": {
+        "out": "Odhodni",
+        "in": "Dohodni",
+        "missed": "Zgrešeni"
+      },
+      "calls": [
+        {
+          "time": "22:18",
+          "contact": "Nina ❤",
+          "dir": "missed",
+          "duration": ""
+        },
+        {
+          "time": "22:05",
+          "contact": "Nina ❤",
+          "dir": "out",
+          "duration": "0:48 · glasovna pošta"
+        },
+        {
+          "time": "21:45",
+          "contact": "Revizor – T. Kovač",
+          "dir": "out",
+          "duration": "3:40"
+        },
+        {
+          "time": "19:40",
+          "contact": "Nina ❤",
+          "dir": "in",
+          "duration": "2:05"
+        }
+      ]
+    },
+    "voice-message": {
+      "title": "Glasovno sporočilo",
+      "short": "Marko ženi Nini, 22:05",
+      "meta": "Glasovna pošta · telefon Nine Vidmar",
+      "from": "Marko ❤",
+      "time": "pet 19. 12. ob 22:05",
+      "duration": "0:48",
+      "transcriptTitle": "Prepis posnetka",
+      "lines": [
+        {
+          "t": "0:00",
+          "who": "Marko",
+          "text": "Nina, jaz sem. Ne skrbi, nič hudega. Samo … moram ti nekaj povedat, ko pridem domov."
+        },
+        {
+          "t": "0:12",
+          "who": "Marko",
+          "text": "V ponedeljek bo v firmi velik pok. Pride revizor in mislim, da vem, kdo …"
+        },
+        {
+          "t": "0:21",
+          "who": "",
+          "text": "[trkanje, vrata se odprejo, iz dvorane se sliši karaoke]"
+        },
+        {
+          "t": "0:24",
+          "who": "Marko",
+          "text": "A, ti si. Kaj pa ti tukaj?"
+        },
+        {
+          "t": "0:27",
+          "who": "",
+          "text": "[moški glas, nerazločno]"
+        },
+        {
+          "t": "0:30",
+          "who": "Marko",
+          "text": "Nazdravit? Zdaj? … No, prav, odloži tja na mizico, samo da končam."
+        },
+        {
+          "t": "0:37",
+          "who": "",
+          "text": "[zvok kozarcev]"
+        },
+        {
+          "t": "0:40",
+          "who": "Marko",
+          "text": "Nina, kličem nazaj. Rad te imam."
+        },
+        {
+          "t": "0:46",
+          "who": "",
+          "text": "[konec posnetka]"
+        }
+      ]
+    },
+    "finance-email": {
+      "title": "E-mail iz računovodstva",
+      "short": "Nakazila v Avstrijo",
+      "from": "Maja Zupan (računovodstvo)",
+      "to": "Marko Vidmar",
+      "date": "čet 18. 12. ob 16:42",
+      "subject": "Nakazila Alpen Consulting GmbH",
+      "labels": {
+        "from": "Od",
+        "to": "Za",
+        "date": "Datum",
+        "attachment": "Priloga: izpis nakazil",
+        "reply": "Odgovor"
+      },
+      "body": [
+        "Marko, pri zaključku leta sem našla sedem nakazil podjetju Alpen Consulting GmbH iz Gradca, skupaj 184.300 €.",
+        "Za nobeno nakazilo ni pogodbe ali računa za opravljeno delo. Vsa je odobril Andrej Kos, prejemni račun je v Avstriji (AT61 3800 …).",
+        "Izpis je v prilogi. Kako naj nadaljujem?"
+      ],
+      "columns": [
+        "Datum",
+        "Znesek",
+        "Namen",
+        "Odobril"
+      ],
+      "rows": [
+        [
+          "14. 3.",
+          "21.500 €",
+          "Svetovanje",
+          "A. Kos"
+        ],
+        [
+          "22. 4.",
+          "24.800 €",
+          "Svetovanje",
+          "A. Kos"
+        ],
+        [
+          "30. 5.",
+          "19.900 €",
+          "Svetovanje",
+          "A. Kos"
+        ],
+        [
+          "18. 7.",
+          "31.200 €",
+          "Svetovanje",
+          "A. Kos"
+        ],
+        [
+          "5. 9.",
+          "27.600 €",
+          "Svetovanje",
+          "A. Kos"
+        ],
+        [
+          "17. 10.",
+          "33.400 €",
+          "Svetovanje",
+          "A. Kos"
+        ],
+        [
+          "28. 11.",
+          "25.900 €",
+          "Svetovanje",
+          "A. Kos"
+        ]
+      ],
+      "total": "Skupaj: 184.300 €",
+      "reply": {
+        "from": "Marko Vidmar",
+        "date": "čet 18. 12. ob 17:05",
+        "body": [
+          "Hvala, Maja. Zaenkrat nikomur nič. Z njim se pogovorim sam, v ponedeljek pa pokličem revizorja."
+        ]
+      }
+    },
+    "luka-instagram": {
+      "title": "Lukin Instagram",
+      "short": "Zgodba ob 22:05",
+      "username": "luka.dev",
+      "time": "22:05",
+      "location": "Hotel · glavni vhod",
+      "text": "Ko ti šef reče ne za povišico 🙃🚬",
+      "alt": "Selfie Luke v novoletnem puloverju pred steklenimi vrati hotela. Za njim se skozi steklo vidi recepcija z receptorjem za pultom. Zunaj je mrak.",
+      "caption": "Zgodba, objavljena ob 22:05. Luka stoji zunaj pred glavnim vhodom hotela."
     }
   },
   "questions": {
@@ -157,25 +477,67 @@
   "hints": {
     "hint-1": "Primerjaj izjave osumljencev z izpisom s šanka.",
     "hint-2": "Poglej, kdo na skupinski fotki nosi metuljček.",
-    "hint-3": "Preveri, kdo je prebral Markovo sporočilo ob 21:21."
+    "hint-3": "Poslušaj glasovno sporočilo ob 22:05 in preveri, kdo od moških osumljencev takrat nima alibija."
   },
   "solution": {
-    "summary": "Andrej, finančni direktor, je ubil Marka, ker je Marko odkril, da krade denar podjetja.",
+    "summary": "Andrej Kos, finančni direktor, je ubil Marka, ker je Marko odkril, da je s podjetja nakazal 184.300 € na avstrijski račun.",
     "reconstruction": [
-      { "time": "21:20", "text": "Marko Andreju piše o nakazilih na avstrijski račun in o reviziji. Andrej sporočilo prebere ob 21:21." },
-      { "time": "21:47", "text": "Andrej v garderobi iz Markovega suknjiča vzame EpiPen." },
-      { "time": "21:55", "text": "Sara Marku odnese čist viski in se vrne za mizo vodstva." },
-      { "time": "22:03", "text": "Natakar Andreju k mizi prinese lešnikov liker v štamperlu." },
-      { "time": "22:04–22:09", "text": "Andrej gre v salon “nazdravit”, liker zlije v Markov viski, štamperl obriše in ga skrije v korito za rože." },
-      { "time": "22:10", "text": "Marko dobi alergijski šok. Brez EpiPena umre." },
-      { "time": "22:12", "text": "Andrej spet sedi za mizo in naroči kavo, da bi imel alibi." }
+      {
+        "time": "18. 12.",
+        "text": "Računovodkinja Maja Marku pošlje seznam sumljivih nakazil, ki jih je odobril Andrej."
+      },
+      {
+        "time": "21:20",
+        "text": "Marko Andreju piše o nakazilih in reviziji. Andrej sporočilo prebere ob 21:21."
+      },
+      {
+        "time": "21:45",
+        "text": "Marko se umakne v salon in pokliče revizorja. Luka gre ven na cigareto."
+      },
+      {
+        "time": "21:47",
+        "text": "Garderoba je brez nadzora. Andrej iz Markovega suknjiča vzame EpiPen."
+      },
+      {
+        "time": "21:55",
+        "text": "Sara Marku odnese čist viski in se vrne za mizo vodstva."
+      },
+      {
+        "time": "22:03",
+        "text": "Natakar Andreju k mizi prinese lešnikov liker v štamperlu."
+      },
+      {
+        "time": "22:04",
+        "text": "Andrej odide od mize. Petra poje karaoke, Sara sedi za mizo, Luka je zunaj."
+      },
+      {
+        "time": "22:05",
+        "text": "Marko kliče ženo in ji pusti glasovno sporočilo. Andrej potrka in pride “nazdravit”. Ko Marko končuje klic, mu Andrej zlije liker v viski."
+      },
+      {
+        "time": "22:09",
+        "text": "Andrej štamperl obriše, ga skrije v korito pred salonom in se vrne za mizo."
+      },
+      {
+        "time": "22:10",
+        "text": "Marko dobi alergijski šok. Brez EpiPena umre."
+      },
+      {
+        "time": "22:12",
+        "text": "Andrej si pri natakarju naroči kavo, da bi izgledalo, kot da je pil samo kavo."
+      },
+      {
+        "time": "22:30",
+        "text": "Petra najde Marka v salonu."
+      }
     ],
-    "contradictionsTitle": "Andreja izdajo štiri protislovja",
+    "contradictionsTitle": "Andreja izdaja pet protislovij",
     "contradictions": [
-      "Pravi, da o reviziji ne ve nič, Markovo sporočilo pa je prebral ob 21:21 (dokaz 5).",
-      "Pravi, da je pil samo kavo, ob 22:03 pa so mu k mizi prinesli lešnikov liker (dokaz 2).",
+      "Pravi, da o reviziji ne ve nič, Markovo sporočilo pa je prebral ob 21:21 (dokaz 8). Nakazila je odobril sam (dokaz 11).",
+      "Pravi, da je pil samo kavo, ob 22:03 pa so mu k mizi prinesli lešnikov liker (dokaza 3 in 4).",
       "Pravi, da je ves čas sedel za mizo, njegov stol pa je bil prazen od 22:04 do 22:09 (dokaz 7).",
-      "Moški na kameri v garderobi nosi metuljček, tega pa na zabavi nosi samo Andrej (dokaza 3 in 4)."
+      "Moški na kameri v garderobi nosi metuljček, tega pa na zabavi nosi samo Andrej (dokaza 5 in 6).",
+      "Pravi, da Marka po fotki ni več videl, ob 22:05 pa je Marka v salonu obiskal moški, ki je prišel “nazdravit” (dokaz 10). Luka je bil takrat zunaj (dokaza 3 in 12), zato je to lahko bil samo Andrej."
     ]
   },
   "next": {

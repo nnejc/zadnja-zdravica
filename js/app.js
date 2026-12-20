@@ -94,6 +94,9 @@ function wireFallbacks(root) {
     if (img.complete && img.naturalWidth === 0) fail();
     else img.addEventListener('error', fail, { once: true });
   });
+  root.querySelectorAll('audio[data-fallback]').forEach((audio) => {
+    audio.addEventListener('error', () => (audio.hidden = true), { once: true });
+  });
   root.querySelectorAll('video[data-fallback]').forEach((video) => {
     const fail = () => {
       video.hidden = true;
@@ -202,7 +205,21 @@ function renderEvidenceList() {
 }
 
 function typeIcon(type) {
-  return { document: '📄', receipt: '🧾', image: '📷', messages: '💬', statements: '🗂', video: '🎞' }[type] || '📁';
+  return (
+    {
+      document: '📄',
+      receipt: '🧾',
+      image: '📷',
+      messages: '💬',
+      statements: '🗂',
+      video: '🎞',
+      floorplan: '🗺',
+      calllog: '📞',
+      audio: '🎙',
+      email: '✉️',
+      social: '📱',
+    }[type] || '📁'
+  );
 }
 
 function renderNotebook() {
@@ -392,9 +409,127 @@ function renderEvidenceBody(ev) {
             .map((e) => `<section><h4>${esc(e.name)} <small>(${esc(e.role)})</small></h4><p>“${esc(e.text)}”</p></section>`)
             .join('')}
         </article>`;
+    case 'floorplan':
+      return renderFloorPlan(ev, k);
+    case 'calllog': {
+      const dirs = k('directions');
+      const arrows = { out: '↗', in: '↙', missed: '✕' };
+      return `
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <h4 class="phone-title">${esc(k('owner'))}</h4>
+          <ul class="calls">
+            ${k('calls')
+              .map(
+                (c) => `
+              <li class="call ${c.dir}">
+                <span class="call-dir" aria-label="${esc(dirs[c.dir])}">${arrows[c.dir]}</span>
+                <span class="call-main"><strong>${esc(c.contact)}</strong><small>${esc(dirs[c.dir])}${c.duration ? ` · ${esc(c.duration)}` : ''}</small></span>
+                <time>${esc(c.time)}</time>
+              </li>`
+              )
+              .join('')}
+          </ul>
+        </div>`;
+    }
+    case 'audio':
+      return `
+        <div class="voicemail">
+          <p class="vm-meta">${esc(k('meta'))}</p>
+          <div class="vm-head">
+            <strong>${esc(k('from'))}</strong>
+            <span>${esc(k('time'))} · ${esc(k('duration'))}</span>
+          </div>
+          <div class="vm-player">
+            <audio controls preload="metadata" src="${esc(caseUrl(ev.src))}" data-fallback></audio>
+            <div class="vm-wave" aria-hidden="true">${Array.from({ length: 48 }, (_, i) => `<i style="height:${20 + Math.round(70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.45)))}%"></i>`).join('')}</div>
+          </div>
+          <h4>${esc(k('transcriptTitle'))}</h4>
+          <ol class="vm-lines">
+            ${k('lines')
+              .map(
+                (l) => `<li class="${l.who ? '' : 'sound'}"><time>${esc(l.t)}</time><p>${l.who ? `<b>${esc(l.who)}:</b> ` : ''}${esc(l.text)}</p></li>`
+              )
+              .join('')}
+          </ol>
+        </div>`;
+    case 'email': {
+      const lb = k('labels');
+      const reply = k('reply');
+      return `
+        <article class="email">
+          <h3>${esc(k('subject'))}</h3>
+          <dl class="email-head">
+            <dt>${esc(lb.from)}</dt><dd>${esc(k('from'))}</dd>
+            <dt>${esc(lb.to)}</dt><dd>${esc(k('to'))}</dd>
+            <dt>${esc(lb.date)}</dt><dd>${esc(k('date'))}</dd>
+          </dl>
+          ${k('body').map((p) => `<p>${esc(p)}</p>`).join('')}
+          <div class="attachment">
+            <span class="label">📎 ${esc(lb.attachment)}</span>
+            <div class="scroll">
+              <table>
+                <thead><tr>${k('columns').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+                <tbody>${k('rows').map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            </div>
+            <p class="strong">${esc(k('total'))}</p>
+          </div>
+          <section class="email-reply">
+            <span class="label">${esc(lb.reply)} · ${esc(reply.from)} · ${esc(reply.date)}</span>
+            ${reply.body.map((p) => `<p>${esc(p)}</p>`).join('')}
+          </section>
+        </article>`;
+    }
+    case 'social':
+      return `
+        <div class="story">
+          <div class="story-bars"><i></i></div>
+          <div class="story-head">
+            <span class="story-avatar" aria-hidden="true">L</span>
+            <strong>${esc(k('username'))}</strong>
+            <span>${esc(k('time'))}</span>
+          </div>
+          <span class="story-loc">📍 ${esc(k('location'))}</span>
+          ${mediaImage(ev.src, k('alt'), { variant: 'story-media' })}
+          <p class="story-text">${esc(k('text'))}</p>
+        </div>
+        <p class="caption">${esc(k('caption'))}</p>`;
     default:
       return '';
   }
+}
+
+function renderFloorPlan(ev, k) {
+  const names = k('rooms');
+  const label = (room) => {
+    const lines = names[room.id].split('\n');
+    const cx = room.x + room.w / 2;
+    const cy = (room.labelY ?? room.y + room.h / 2) - ((lines.length - 1) * 11) / 2;
+    const size = room.kind === 'marker' ? 8 : 11;
+    const y = room.kind === 'marker' ? room.y - 4 : cy + 4;
+    return `<text x="${cx}" y="${y}" font-size="${size}" text-anchor="middle">${lines
+      .map((ln, i) => `<tspan x="${cx}" dy="${i ? 11 : 0}">${esc(ln)}</tspan>`)
+      .join('')}</text>`;
+  };
+  const shapes = ev.rooms
+    .map(
+      (r) => `
+      <g class="fp-${r.kind}${r.highlight ? ' fp-hl' : ''}">
+        <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="${r.kind === 'marker' ? 2 : 3}"/>
+        ${r.cam ? `<circle class="fp-cam" cx="${r.x + r.w - 9}" cy="${r.y + 9}" r="4"/>` : ''}
+        ${label(r)}
+      </g>`
+    )
+    .join('');
+  const doors = ev.doors.map(([x, y]) => `<rect class="fp-door" x="${x - 6}" y="${y - 3}" width="12" height="6" rx="1"/>`).join('');
+  return `
+    <article class="doc-paper floorplan">
+      <header><span>${esc(k('header'))}</span></header>
+      <h3>${esc(k('title'))}</h3>
+      <svg viewBox="${ev.viewBox}" role="img" aria-label="${esc(k('title'))}">${shapes}${doors}</svg>
+      <ul>${k('notes').map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+    </article>`;
 }
 
 function openEvidence(id) {
