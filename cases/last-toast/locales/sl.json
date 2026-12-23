@@ -130,7 +130,8 @@
       "short": "Posneto ob 21:35",
       "timestamp": "19. 12. ob 21:35",
       "alt": "Fotka s telefonom z bliskavico. Pet sodelavcev s kozarci: moški v sredini v sivem karirastem suknjiču, moški v temni obleki s črnim metuljčkom, ženska v zeleni obleki, ženska v črni obleki in moški v novoletnem puloverju.",
-      "caption": "Skupinska fotka na zabavi, posneta s telefonom. Na njej je pet sodelavcev."
+      "caption": "Skupinska fotka na zabavi, posneta s telefonom. Na njej je pet sodelavcev.",
+      "people": "od leve: Petra, Marko, Andrej, Sara, Luka"
     },
     "phone-messages": {
       "title": "Telefoni",
@@ -429,7 +430,8 @@
       "short": "Posnetek ob 22:05",
       "timestamp": "22:05",
       "alt": "Video s telefona: ženska v zeleni obleki poje na odru. V ozadju je okrogla miza s kozarci.",
-      "caption": "Video s telefona: Petra poje karaoke. V ozadju je miza vodstva."
+      "caption": "Video s telefona: Petra poje karaoke. V ozadju je miza vodstva.",
+      "people": "Petra (na odru), Sara (za mizo vodstva v ozadju)"
     },
     "floor-plan": {
       "title": "Tloris hotela",
@@ -633,7 +635,8 @@
       "location": "Hotel · glavni vhod",
       "text": "Ko ti šef reče ne za povišico 🙃🚬",
       "alt": "Selfie Luke v novoletnem puloverju pred steklenimi vrati hotela. Za njim se skozi steklo vidi recepcija z receptorjem za pultom. Zunaj je mrak.",
-      "caption": "Zgodba, objavljena ob 22:05. Luka stoji zunaj pred glavnim vhodom hotela."
+      "caption": "Zgodba, objavljena ob 22:05. Luka stoji zunaj pred glavnim vhodom hotela.",
+      "people": "Luka (spredaj), receptor (za pultom v ozadju)"
     },
     "buffet-photo": {
       "title": "Bife v dvorani",

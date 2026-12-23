@@ -680,3 +680,6 @@ p { margin: 0 0 0.75em; }
 
 .next-case.available { display: block; text-decoration: none; color: inherit; border-style: solid; }
 .next-case.available .btn { margin-top: 0.8rem; display: inline-block; }
+
+.people { margin: 0.6rem 0 0; font-size: 0.92rem; color: var(--ink); }
+.people .label { color: var(--manila); }

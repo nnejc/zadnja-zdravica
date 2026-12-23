@@ -40,7 +40,8 @@
     "signed": "Podpis",
     "read": "Prebrano",
     "loadError": "Tega dokaza ni bilo mogoče odpreti. Igra se je verjetno ravno posodobila.",
-    "reload": "Osveži stran"
+    "reload": "Osveži stran",
+    "people": "Na sliki"
   },
   "notebook": {
     "title": "Beležka detektiva",

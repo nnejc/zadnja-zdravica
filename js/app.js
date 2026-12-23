@@ -98,6 +98,12 @@ function hintId(h) {
   return typeof h === 'object' ? h.id : h;
 }
 
+/** "Who is in the picture" line under images, when the case names them. */
+function peopleLine(ev) {
+  const people = opt(`evidence.${ev.id}.people`);
+  return people ? `<p class="people">👤 <span class="label">${esc(t('evidence.people'))}:</span> ${esc(people)}</p>` : '';
+}
+
 function suspectName(id) {
   return ct(`suspects.${id}.name`);
 }
@@ -491,6 +497,7 @@ function renderEvidenceBody(ev) {
         </article>`;
     case 'image':
       return `${mediaImage(ev.src, k('alt'), { timestamp: k('timestamp'), variant: ev.variant || (ev.id === 'cloakroom-cctv' ? 'cctv' : 'photo') })}
+        ${peopleLine(ev)}
         <p class="caption">${esc(k('caption'))}</p>`;
     case 'video':
       return `
@@ -502,6 +509,7 @@ function renderEvidenceBody(ev) {
             ${mediaImage(ev.poster, k('alt'), { timestamp: k('timestamp'), label: t('evidence.videoMissing'), variant: 'photo' })}
           </div>
         </div>
+        ${peopleLine(ev)}
         <p class="caption">${esc(k('caption'))}</p>`;
     case 'messages':
       return `
@@ -706,6 +714,7 @@ function renderEvidenceBody(ev) {
           ${mediaImage(ev.src, k('alt'), { variant: 'story-media' })}
           <p class="story-text">${esc(k('text'))}</p>
         </div>
+        ${peopleLine(ev)}
         <p class="caption">${esc(k('caption'))}</p>`;
     default:
       return '';
